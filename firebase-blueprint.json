@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for students and campus facilities staff",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin", "technician", "department_head"] },
+        "rollNo": { "type": "string" },
+        "department": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Campus facility complaint or maintenance dispatch ticket",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "building": { "type": "string" },
+        "room": { "type": "string" },
+        "urgency": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "status": { "type": "string", "enum": ["Submitted", "Acknowledged", "In Progress", "Escalated", "Resolved"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentRollNo": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "assignedDept": { "type": "string" },
+        "assignedDeptId": { "type": "string" },
+        "assignedHodName": { "type": "string" },
+        "assignedHodEmail": { "type": "string" },
+        "assignedTechName": { "type": "string" },
+        "assignedTechExt": { "type": "string" },
+        "officialNote": { "type": "string" },
+        "progressPercent": { "type": "number" },
+        "facilityTagId": { "type": "string" },
+        "facilityAssetName": { "type": "string" },
+        "satisfactionRating": { "type": "number" },
+        "satisfactionFeedback": { "type": "string" },
+        "satisfactionSubmittedAt": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "description", "building", "room", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System, ticket status, or campus broadcast notice alert sent to users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "complaintId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["status_update", "update", "resolved", "notice", "dispatch"] },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "title", "message", "timestamp", "read", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents keyed by Firebase Auth UID"
+    },
+    "/complaints/{complaintId}": {
+      "schema": "Complaint",
+      "description": "Campus facility tickets and complaints"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Notifications and ticket alerts for students and staff"
+    }
+  }
+}

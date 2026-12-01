@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCampus — Simple PowerPoint Presentation</title>
+  <style>
+    :root {
+      --navy: #0a2463;
+      --blue: #1d4ed8;
+      --cyan: #38bdf8;
+      --green: #059669;
+      --bg: #e2e8f0;
+      --card: #f8fafc;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #061343;
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: #059669;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .btn-amber { background: #f59e0b; color: #fff; }
+    .btn-cyan { background: #38bdf8; color: #061343; }
+
+    .deck {
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .slide {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 38px 48px 42px;
+      border-top: 7px solid var(--blue);
+    }
+
+    .slide.dark {
+      background: var(--navy);
+      color: #fff;
+      border-top-color: var(--cyan);
+      justify-content: center;
+    }
+
+    .slide-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+
+    .slide-header h2 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .slide-footer {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dark .slide-footer { color: #cbd5e1; }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .item-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 7px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px 22px;
+    }
+
+    .item-row.with-num {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-left: 1px solid var(--border);
+    }
+
+    .num-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-row h3 {
+      font-size: clamp(16px, 1.7vw, 20px);
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .item-row p {
+      font-size: clamp(13px, 1.35vw, 16px);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .portal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portal-head {
+      background: var(--blue);
+      color: #fff;
+      padding: 16px 22px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .portal-head.navy { background: var(--navy); }
+
+    .portal-card ul {
+      padding: 20px 24px 20px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: clamp(13px, 1.3vw, 16px);
+      color: var(--text);
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .step-card h3 { font-size: 19px; color: var(--navy); }
+    .step-card p { font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+
+    .simple-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .simple-card .tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .simple-card h3 {
+      font-size: clamp(15px, 1.5vw, 19px);
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .simple-card p {
+      font-size: clamp(12.5px, 1.25vw, 15px);
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .thank-box {
+      margin-top: 28px;
+      background: var(--blue);
+      border-radius: 14px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    body.slide-mode .slide { display: none; }
+    body.slide-mode .slide.active { display: flex; }
+
+    @media (max-width: 780px) {
+      .slide { aspect-ratio: auto; padding: 24px 20px 44px; }
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .slide-footer { left: 20px; right: 20px; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 0.25in; }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .deck { max-width: none; margin: 0; padding: 0; gap: 0; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+        height: 98vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span>SmartCampus Simple Presentation</span>
+      <span class="badge">8 Slides</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="modeBtn" onclick="toggleMode()">Slide Mode</button>
+      <button class="btn btn-ghost" id="prevBtn" onclick="moveSlide(-1)" style="display:none;">◀ Prev</button>
+      <span id="counter" style="font-size:12px;font-weight:700;display:none;">1 / 8</span>
+      <button class="btn btn-ghost" id="nextBtn" onclick="moveSlide(1)" style="display:none;">Next ▶</button>
+      <a class="btn btn-amber" href="/api/download/simple-ppt" download="SmartCampus_Simple_Presentation.pptx">⬇ Download .pptx</a>
+      <button class="btn btn-cyan" onclick="window.print()">Save PDF</button>
+    </div>
+  </div>
+
+  <main class="deck">
+    <!-- Slide 1 -->
+    <section class="slide dark active">
+      <div style="font-size:13px;font-weight:800;letter-spacing:2px;color:#38bdf8;margin-bottom:14px;">PROJECT PRESENTATION</div>
+      <h1 style="font-size:clamp(32px,4.5vw,52px);font-weight:800;line-height:1.12;margin-bottom:16px;">SmartCampus Facility Ops</h1>
+      <p style="font-size:clamp(16px,1.9vw,22px);color:#e2e8f0;max-width:780px;line-height:1.45;">
+        A Simple &amp; Fast Web App for Campus Issue Reporting and Maintenance Tracking
+      </p>
+      <div style="width:90px;height:4px;background:#38bdf8;margin:28px 0 20px;"></div>
+      <p style="font-size:15px;color:#cbd5e1;">Student Portal &nbsp;|&nbsp; Admin Portal &nbsp;|&nbsp; Real-Time Updates</p>
+      <div class="slide-footer"><span>SmartCampus Facility Ops</span><span>1 / 8</span></div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="slide-header"><h2>1. What Is the Problem?</h2></div>
+      <div class="stack-list">
+        <div class="item-row">
+          <h3>Complaints Get Lost</h3>
+          <p>Students write hostel or classroom issues in paper registers or chat groups, and requests are often forgotten.</p>
+        </div>
+        <div class="item-row">
+          <h3>No Status Updates</h3>
+          <p>Students have no easy way to know when a technician is coming or whether the repair is finished.</p>
+        </div>
+        <div class="item-row">
+          <h3>Slow Emergency Response</h3>
+          <p>Urgent problems like sparks, water leaks, or broken Wi-Fi wait too long for manual approval.</p>
+        </div>
+      </div>
+      <div class="slide-footer"><span>SmartCampus Facility Ops • Simple Presentation</span><span>2 / 8</span></div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="slide-header"><h2>2. Our Solution</h2></div>
+      <div class="stack-list">
+        <div class="item-row with-num">
+          <div class="num-box">01</div>
+          <div>
+            <h3>Report Any Issue in Under 30 Seconds</h3>
+            <p>Students submit problems quickly using text, a photo, voice input, or by scanning a room QR code.</p>
+          </div>
+        </div>
+        <div class="item-row with-num">
+          <div class="num-box">02</div>
+          <div>
+            <h3>Automatic Sorting &amp; Routing</h3>
+            <p>Smart AI reads the issue, picks the right category (Electrical, Water, Wi-Fi, Hostel), and sets urgency.</p>
+          </div>
+        </div>
+        <div class="item-row with-num">
+          <div class="num-box">03</div>
+          <div>
+            <h3>Live Progress Tracking</h3>
+            <p>Students see every step clearly: Reported → Assigned → In Progress → Resolved.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>SmartCampus Facility Ops • Simple Presentation</span><span>3 / 8</span></div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="slide-header"><h2>3. Who Uses This App?</h2></div>
+      <div class="grid-2">
+        <div class="portal-card">
+          <div class="portal-head">Student Portal</div>
+          <ul>
+            <li>Report electrical, water, Wi-Fi &amp; room issues</li>
+            <li>Upload photos or scan room QR codes</li>
+            <li>Track live status &amp; technician arrival</li>
+            <li>View campus map &amp; emergency alerts</li>
+            <li>Rate the repair service (1 to 5 stars)</li>
+          </ul>
+        </div>
+        <div class="portal-card">
+          <div class="portal-head navy">Facility Admin Portal</div>
+          <ul>
+            <li>See all campus complaints in one dashboard</li>
+            <li>Assign technicians &amp; update repair notes</li>
+            <li>Auto-escalate delayed urgent tickets</li>
+            <li>Spot problem buildings on a heatmap</li>
+            <li>Download reports &amp; check asset health</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer"><span>SmartCampus Facility Ops • Simple Presentation</span><span>4 / 8</span></div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="slide-header"><h2>4. How It Works (4 Simple Steps)</h2></div>
+      <div class="grid-4">
+        <div class="step-card">
+          <span class="step-tag">Step 1</span>
+          <h3>Submit Issue</h3>
+          <p>Student fills a quick form, snaps a photo, or scans a QR tag.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-tag">Step 2</span>
+          <h3>Smart Triage</h3>
+          <p>AI identifies the category, department, and priority level.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-tag">Step 3</span>
+          <h3>Team Dispatched</h3>
+          <p>Admin assigns a technician and updates status in real time.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-tag">Step 4</span>
+          <h3>Resolved &amp; Rated</h3>
+          <p>Issue is fixed, student is notified, and feedback is saved.</p>
+        </div>
+      </div>
+      <div class="slide-footer"><span>SmartCampus Facility Ops • Simple Presentation</span><span>5 / 8</span></div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="slide-header"><h2>5. Key Features</h2></div>
+      <div class="grid-2">
+        <div class="simple-card">
+          <h3 style="color:var(--blue);">✓ QR Code Room Scan</h3>
+          <p>Scan a sticker in any room to auto-fill building and room number.</p>
+        </div>
+        <div class="simple-card">
+          <h3 style="color:var(--blue);">✓ Voice &amp; Photo Upload</h3>
+          <p>Speak your complaint or attach a photo so technicians arrive prepared.</p>
+        </div>
+        <div class="simple-card">
+          <h3 style="color:var(--blue);">✓ AI Help Assistant</h3>
+          <p>Suggests urgency level and answers common campus facility questions.</p>
+        </div>
+        <div class="simple-card">
+          <h3 style="color:var(--blue);">✓ Interactive Campus Map</h3>
+          <p>Tap any campus block on the map to report an issue directly.</p>
+        </div>
+        <div class="simple-card">
+          <h3 style="color:var(--blue);">✓ Auto Escalation</h3>
+          <p>Overdue tickets alert senior supervisors so nothing is missed.</p>
+        </div>
+        <div class="simple-card">
+          <h3 style="color:var(--blue);">✓ Light &amp; Dark Mode</h3>
+          <p>Clean, mobile-friendly design that works on phones and desktops.</p>
+        </div>
+      </div>
+      <div class="slide-footer"><span>SmartCampus Facility Ops • Simple Presentation</span><span>6 / 8</span></div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="slide-header"><h2>6. Technology Used</h2></div>
+      <div class="grid-2">
+        <div class="simple-card">
+          <div class="tag">Frontend</div>
+          <h3>React 19, TypeScript &amp; Tailwind CSS</h3>
+          <p>Fast, clean user interface for mobile phones and desktop browsers.</p>
+        </div>
+        <div class="simple-card">
+          <div class="tag">Backend</div>
+          <h3>Node.js &amp; Express Server</h3>
+          <p>Handles API requests, AI routing, and PowerPoint report exports.</p>
+        </div>
+        <div class="simple-card">
+          <div class="tag">Database &amp; Login</div>
+          <h3>Firebase Auth &amp; Cloud Firestore</h3>
+          <p>Secure Google sign-in and instant real-time ticket updates.</p>
+        </div>
+        <div class="simple-card">
+          <div class="tag">Smart AI</div>
+          <h3>Gemini AI</h3>
+          <p>Automatic issue categorization, photo checking, and helpful chat.</p>
+        </div>
+      </div>
+      <div class="slide-footer"><span>SmartCampus Facility Ops • Simple Presentation</span><span>7 / 8</span></div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide dark">
+      <div style="font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:10px;">Conclusion</div>
+      <h2 style="font-size:clamp(26px,3.2vw,40px);font-weight:800;margin-bottom:16px;">Faster Repairs. Clear Updates. Smarter Campus.</h2>
+      <p style="font-size:clamp(15px,1.7vw,20px);color:#e2e8f0;line-height:1.45;max-width:880px;">
+        SmartCampus replaces slow paper registers with a simple, transparent portal where students report issues in seconds and facility teams resolve them on time.
+      </p>
+      <div class="thank-box">
+        <div style="font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:6px;">Thank You!</div>
+        <div style="font-size:16px;color:#dbeafe;">Questions &amp; Live Demo</div>
+      </div>
+      <div class="slide-footer"><span>SmartCampus Facility Ops</span><span>8 / 8</span></div>
+    </section>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    let slideMode = false;
+
+    function updateView() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function toggleMode() {
+      slideMode = !slideMode;
+      document.body.classList.toggle('slide-mode', slideMode);
+      document.getElementById('modeBtn').textContent = slideMode ? 'All Slides' : 'Slide Mode';
+      document.getElementById('prevBtn').style.display = slideMode ? 'inline-flex' : 'none';
+      document.getElementById('nextBtn').style.display = slideMode ? 'inline-flex' : 'none';
+      document.getElementById('counter').style.display = slideMode ? 'inline-block' : 'none';
+      updateView();
+    }
+
+    function moveSlide(delta) {
+      current = (current + delta + slides.length) % slides.length;
+      updateView();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!slideMode) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') moveSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') moveSlide(-1);
+    });
+  </script>
+</body>
+</html>

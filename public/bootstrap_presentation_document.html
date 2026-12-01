@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootstrap Framework — Presentation Deck &amp; PDF Document</title>
+
+  <!-- Bootstrap 5.3.3 External CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bs-brand: #6f2cf5;
+      --bs-indigo: #4f46e5;
+      --bs-navy: #0f172a;
+      --bs-cyan: #06b6d4;
+      --bg-canvas: #eef2f9;
+      --border-soft: #dbe3f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: #0f172a;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    code, pre, .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sticky Top Presentation Controls */
+    .pres-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* Slide Deck Wrapper */
+    .deck-container {
+      max-width: 1060px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Individual Presentation Slide Card */
+    .slide-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      box-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide-header-strip {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.4px;
+    }
+
+    .slide-num-pill {
+      background: linear-gradient(135deg, #6f2cf5, #4f46e5);
+      color: #ffffff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .slide-body {
+      padding: 2.25rem 2.5rem;
+    }
+
+    /* Title Slide Dark Gradient */
+    .slide-cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #5b21b6 100%);
+      color: #ffffff;
+      padding: 3.25rem 2.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-cover::after {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.26) 0%, transparent 70%);
+      top: -130px;
+      right: -90px;
+      pointer-events: none;
+    }
+
+    .quote-callout {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #22d3ee;
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.35rem;
+    }
+
+    .speaker-note {
+      background: #f8fafc;
+      border-top: 1px dashed #cbd5e1;
+      padding: 0.9rem 2.5rem;
+      font-size: 0.82rem;
+      color: #475569;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .speaker-note i {
+      color: #6f2cf5;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .pillar-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.15rem;
+      background: #ffffff;
+      height: 100%;
+    }
+
+    .code-panel {
+      background: #0b1222;
+      color: #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+
+    .code-panel-bar {
+      background: #141e36;
+      padding: 0.55rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .code-panel pre {
+      margin: 0;
+      padding: 1rem 1.2rem;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .t-tag { color: #7dd3fc; }
+    .t-attr { color: #c4b5fd; }
+    .t-str { color: #86efac; }
+    .t-com { color: #64748b; font-style: italic; }
+
+    .diagram-box {
+      background: #f8faff;
+      border: 1px solid #c7d7fe;
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .grid-stage {
+      border: 2px dashed #c4b5fd;
+      border-radius: 16px;
+      background: #faf8ff;
+      padding: 1.15rem;
+    }
+
+    .grid-viewport {
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1rem;
+      transition: max-width 0.3s ease;
+    }
+
+    /* Slide-by-Slide Focus Mode */
+    body.focus-mode .slide-card {
+      display: none;
+    }
+    body.focus-mode .slide-card.active-slide {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .slide-body, .slide-cover { padding: 1.5rem 1.25rem; }
+      .slide-header-strip, .speaker-note { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 11px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .deck-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        gap: 0 !important;
+      }
+      body.focus-mode .slide-card {
+        display: block !important;
+      }
+      .slide-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 12px !important;
+        margin-bottom: 1.25rem !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide-card:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .slide-cover {
+        background: #1e1b4b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide-num-pill, .badge, .progress-bar, .code-panel {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP PRESENTATION CONTROL BAR -->
+  <nav class="pres-topbar py-2 px-3 px-md-4 no-print">
+    <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge rounded-pill text-bg-light text-dark fw-bold px-2.5 py-1.5">
+          <i class="bi bi-bootstrap-fill text-primary me-1"></i> Presentation Deck
+        </span>
+        <span class="fw-bold font-display small d-none d-md-inline">
+          Bootstrap CSS, Components, HTML Integration &amp; Dynamic Grid
+        </span>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <!-- View Mode Toggle -->
+        <div class="btn-group btn-group-sm" role="group">
+          <button id="btnAllSlides" type="button" class="btn btn-light fw-semibold" onclick="setDeckMode('all')">
+            <i class="bi bi-view-list"></i> Full Document
+          </button>
+          <button id="btnSlideShow" type="button" class="btn btn-outline-light fw-semibold" onclick="setDeckMode('focus')">
+            <i class="bi bi-easel2-fill"></i> Slide Mode
+          </button>
+        </div>
+
+        <!-- Slide Navigation (shown in Slide Mode) -->
+        <div id="slideNavControls" class="d-none align-items-center gap-1">
+          <button type="button" class="btn btn-sm btn-outline-light" onclick="changeSlide(-1)" title="Previous Slide">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <span id="slideIndicator" class="small font-mono-code px-2">1 / 10</span>
+          <button type="button" class="btn btn-sm btn-outline-light" onclick="changeSlide(1)" title="Next Slide">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Download & Print / Save as PDF -->
+        <a href="/api/download/bootstrap-presentation" download="Bootstrap_Presentation_Document.html" class="btn btn-sm btn-outline-info fw-bold d-inline-flex align-items-center gap-1">
+          <i class="bi bi-download"></i>
+          <span class="d-none sm-inline d-sm-inline">Download HTML</span>
+        </a>
+        <button type="button" class="btn btn-sm btn-info text-dark fw-bold d-inline-flex align-items-center gap-1" onclick="window.print()">
+          <i class="bi bi-file-earmark-pdf-fill"></i>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRESENTATION SLIDES -->
+  <main class="deck-container">
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 1: COVER SLIDE -->
+    <!-- ================================================================ -->
+    <article class="slide-card active-slide" data-slide="1">
+      <div class="slide-cover">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <span class="badge bg-info text-dark fw-bold px-3 py-2 rounded-pill">
+            <i class="bi bi-bootstrap-fill me-1"></i> WEB DEVELOPMENT PRESENTATION
+          </span>
+          <span class="font-mono-code small text-info">Slide 01 / 10 • Bootstrap 5.3</span>
+        </div>
+
+        <h1 class="display-5 fw-extrabold mb-3">
+          Bootstrap Framework:<br />
+          <span style="color: #67e8f9;">Styling, Components &amp; Dynamic Grids</span>
+        </h1>
+        <p class="lead text-white-50 mb-4" style="max-width: 780px;">
+          How an open-source external stylesheet transforms plain HTML documents into responsive, consistent, and dynamic web pages.
+        </p>
+
+        <div class="quote-callout mb-4">
+          <div class="small fw-bold text-info text-uppercase mb-1" style="letter-spacing: 0.7px;">
+            Core Topic Statement
+          </div>
+          <p class="mb-2 small text-white">
+            “Bootstrap is an open-source stylesheet available for web application development. Like an external stylesheet, Bootstrap CSS can be integrated with an HTML document. Based on the style information specified in Bootstrap, HTML elements are presented on the webpage.”
+          </p>
+          <div class="row g-2 small fw-semibold text-white">
+            <div class="col-md-6"><i class="bi bi-1-circle-fill text-info me-1"></i> Purpose of Bootstrap in Web App Development</div>
+            <div class="col-md-6"><i class="bi bi-2-circle-fill text-info me-1"></i> Components of Bootstrap</div>
+            <div class="col-md-6"><i class="bi bi-3-circle-fill text-info me-1"></i> Integration of Bootstrap in an HTML Document</div>
+            <div class="col-md-6"><i class="bi bi-4-circle-fill text-info me-1"></i> Dynamic Grid Page Using Bootstrap</div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 small">
+          <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2">Open-Source CSS + JS</span>
+          <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2">Mobile-First 12-Column Grid</span>
+          <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 px-3 py-2">Cross-Browser Standardized</span>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “Today I will present how Bootstrap works as an external open-source stylesheet, why developers rely on it, its core UI components, how we integrate it into HTML5, and a live dynamic responsive grid webpage.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 2: HOW BOOTSTRAP WORKS LIKE AN EXTERNAL STYLESHEET -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="2">
+      <div class="slide-header-strip">
+        <span>CONCEPTUAL ARCHITECTURE</span>
+        <span class="slide-num-pill">Slide 02 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="h3 fw-extrabold mb-2">How Bootstrap Styles HTML Like an External Stylesheet</h2>
+        <p class="text-secondary mb-4">
+          Just like linking a custom <code>style.css</code> file, Bootstrap provides a compiled CSS file (<code>bootstrap.min.css</code>) filled with thousands of pre-written design rules, typography settings, color tokens, and Flexbox grid classes.
+        </p>
+
+        <div class="row g-3 align-items-stretch mb-4">
+          <div class="col-md-4">
+            <div class="diagram-box h-100">
+              <span class="badge text-bg-primary mb-2">Step 1: HTML Structure</span>
+              <h3 class="h6 fw-bold">Semantic Tags + Classes</h3>
+              <p class="small text-secondary mb-2">Developers write clean HTML elements and attach Bootstrap class names:</p>
+              <code class="d-block p-2 rounded bg-white border small">&lt;button class="btn btn-primary"&gt;Save&lt;/button&gt;</code>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="diagram-box h-100">
+              <span class="badge text-bg-indigo mb-2" style="background:#6f2cf5;">Step 2: External CSS Link</span>
+              <h3 class="h6 fw-bold">Bootstrap Stylesheet Rules</h3>
+              <p class="small text-secondary mb-2">The browser reads style rules from the linked <code>bootstrap.min.css</code> file:</p>
+              <code class="d-block p-2 rounded bg-white border small">.btn-primary { background: #0d6efd; border-radius: 6px; }</code>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="diagram-box h-100">
+              <span class="badge text-bg-success mb-2">Step 3: Rendered Webpage</span>
+              <h3 class="h6 fw-bold">Consistent Presentation</h3>
+              <p class="small text-secondary mb-2">The browser paints styled, responsive components immediately:</p>
+              <button type="button" class="btn btn-primary btn-sm">Rendered Save Button</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-light border d-flex align-items-center gap-3 mb-0 small">
+          <i class="bi bi-lightbulb-fill text-warning fs-4"></i>
+          <div>
+            <strong>Key Insight:</strong> Instead of writing repetitive CSS selectors from scratch, HTML elements inherit visual presentation rules directly from Bootstrap’s external stylesheet through standardized class names.
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “Think of Bootstrap as a pre-engineered external stylesheet. By attaching classes like <code>.btn</code> or <code>.card</code> to HTML tags, the browser applies tested padding, colors, and responsive behavior automatically.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 3: i) PURPOSE OF BOOTSTRAP IN WEB APP DEVELOPMENT -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="3">
+      <div class="slide-header-strip">
+        <span>QUESTION (i) • PURPOSE OF BOOTSTRAP</span>
+        <span class="slide-num-pill">Slide 03 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="h3 fw-extrabold mb-2">i) Purpose of Bootstrap in Web Application Development</h2>
+        <p class="text-secondary mb-4">
+          Bootstrap accelerates modern web development while ensuring every page adapts smoothly from smartphones to widescreen monitors.
+        </p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="pillar-box">
+              <i class="bi bi-phone-flip text-primary fs-3 d-block mb-2"></i>
+              <h3 class="h6 fw-bold">1. Mobile-First Responsiveness</h3>
+              <p class="small text-secondary mb-0">Layouts scale fluidly across 6 responsive breakpoints (<code>xs</code> to <code>xxl</code>) without writing manual <code>@media</code> queries.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pillar-box">
+              <i class="bi bi-lightning-charge-fill text-primary fs-3 d-block mb-2"></i>
+              <h3 class="h6 fw-bold">2. Rapid Prototyping</h3>
+              <p class="small text-secondary mb-0">Pre-built utility classes (<code>p-3</code>, <code>d-flex</code>, <code>shadow-sm</code>) reduce front-end coding time by over 50%.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pillar-box">
+              <i class="bi bi-browser-chrome text-primary fs-3 d-block mb-2"></i>
+              <h3 class="h6 fw-bold">3. Cross-Browser Consistency</h3>
+              <p class="small text-secondary mb-0"><strong>Reboot CSS</strong> normalizes browser defaults so elements look identical across Chrome, Edge, Safari, and Firefox.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pillar-box">
+              <i class="bi bi-grid-1x2-fill text-primary fs-3 d-block mb-2"></i>
+              <h3 class="h6 fw-bold">4. 12-Column Flexbox Grid</h3>
+              <p class="small text-secondary mb-0">Provides a predictable grid system (<code>.container</code> ➔ <code>.row</code> ➔ <code>.col-*</code>) for aligning complex multi-section pages.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pillar-box">
+              <i class="bi bi-palette2 text-primary fs-3 d-block mb-2"></i>
+              <h3 class="h6 fw-bold">5. Team Design Uniformity</h3>
+              <p class="small text-secondary mb-0">Standardized color tokens (<code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>) and spacing keep multi-developer UIs cohesive.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pillar-box">
+              <i class="bi bi-universal-access-circle text-primary fs-3 d-block mb-2"></i>
+              <h3 class="h6 fw-bold">6. Built-In Accessibility</h3>
+              <p class="small text-secondary mb-0">Interactive components ship with keyboard focus management, readable contrast, and <code>aria-*</code> attributes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive rounded-3 border">
+          <table class="table table-sm table-striped mb-0 small">
+            <thead class="table-dark">
+              <tr>
+                <th>Aspect</th>
+                <th>Without Bootstrap (Raw CSS)</th>
+                <th>With Bootstrap Framework</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Responsive Grids</td>
+                <td>Write custom Flexbox &amp; media queries manually</td>
+                <td>Apply declarative classes: <code>col-12 col-md-6 col-lg-4</code></td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Interactive Modals / Dropdowns</td>
+                <td>Write custom JavaScript DOM toggles</td>
+                <td>Built-in via <code>data-bs-toggle</code> attributes</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Code Maintainability</td>
+                <td>Custom class names vary per developer</td>
+                <td>Universal industry-standard naming conventions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “The core purpose of Bootstrap is speed, responsiveness, and consistency. Instead of reinventing grids and browser fixes, developers build reliable interfaces in a fraction of the time.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 4: ii) COMPONENTS OF BOOTSTRAP (TAXONOMY) -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="4">
+      <div class="slide-header-strip">
+        <span>QUESTION (ii) • COMPONENTS OF BOOTSTRAP</span>
+        <span class="slide-num-pill">Slide 04 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="h3 fw-extrabold mb-2">ii) Components of Bootstrap — Modular UI Taxonomy</h2>
+        <p class="text-secondary mb-4">
+          Bootstrap offers over 20 reusable UI components grouped into four functional categories:
+        </p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="pillar-box border-primary border-opacity-25">
+              <span class="badge text-bg-primary mb-2">1. Navigation Components</span>
+              <ul class="small text-secondary mb-0 ps-3">
+                <li class="mb-1"><strong>Navbar (<code>.navbar</code>):</strong> Responsive top header with brand logo and collapsible mobile menu.</li>
+                <li class="mb-1"><strong>Navs &amp; Tabs (<code>.nav-tabs</code>, <code>.nav-pills</code>):</strong> Switch smoothly between content panels.</li>
+                <li class="mb-1"><strong>Breadcrumb (<code>.breadcrumb</code>):</strong> Shows page hierarchy (e.g., <em>Home / Docs / Grid</em>).</li>
+                <li><strong>Pagination (<code>.pagination</code>):</strong> Page numbers for multi-page lists and data tables.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="pillar-box border-success border-opacity-25">
+              <span class="badge text-bg-success mb-2">2. Content &amp; Layout Containers</span>
+              <ul class="small text-secondary mb-0 ps-3">
+                <li class="mb-1"><strong>Card (<code>.card</code>):</strong> Flexible content box with header, image, body, and footer sections.</li>
+                <li class="mb-1"><strong>Accordion (<code>.accordion</code>):</strong> Expandable/collapsible vertical panels for FAQs or grouped details.</li>
+                <li class="mb-1"><strong>List Group (<code>.list-group</code>):</strong> Clean, bordered lists for menus, tasks, or notifications.</li>
+                <li><strong>Tables (<code>.table</code>, <code>.table-responsive</code>):</strong> Striped, hoverable data tables with mobile scrolling.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="pillar-box border-warning border-opacity-25">
+              <span class="badge text-bg-warning mb-2">3. Feedback &amp; Status Indicators</span>
+              <ul class="small text-secondary mb-0 ps-3">
+                <li class="mb-1"><strong>Alert (<code>.alert</code>):</strong> Contextual banners (<code>alert-success</code>, <code>alert-danger</code>) with close button.</li>
+                <li class="mb-1"><strong>Badge (<code>.badge</code>):</strong> Compact count pills or status tags (e.g., <em>New</em>, <em>Active</em>).</li>
+                <li class="mb-1"><strong>Progress Bar (<code>.progress</code>):</strong> Visualizes upload completion or step progress.</li>
+                <li><strong>Spinner (<code>.spinner-border</code>):</strong> Animated loading indicators during async tasks.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="pillar-box border-info border-opacity-25">
+              <span class="badge text-bg-info mb-2">4. Overlays &amp; Form Controls</span>
+              <ul class="small text-secondary mb-0 ps-3">
+                <li class="mb-1"><strong>Modal (<code>.modal</code>):</strong> Centered dialog popup with backdrop overlay for forms or alerts.</li>
+                <li class="mb-1"><strong>Toast (<code>.toast</code>):</strong> Non-blocking floating notification popups.</li>
+                <li class="mb-1"><strong>Dropdown (<code>.dropdown</code>):</strong> Toggleable action menus powered by Popper.js.</li>
+                <li><strong>Forms (<code>.form-control</code>, <code>.form-select</code>, <code>.input-group</code>):</strong> Styled inputs, selects, and validation states.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “Bootstrap components are pre-built building blocks. Instead of coding a popup modal, progress bar, or responsive navbar from scratch, we combine semantic classes like <code>.card</code>, <code>.badge</code>, and <code>.accordion</code>.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 5: ii) LIVE INTERACTIVE COMPONENT SHOWCASE -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="5">
+      <div class="slide-header-strip">
+        <span>QUESTION (ii) • LIVE COMPONENT DEMONSTRATION</span>
+        <span class="slide-num-pill">Slide 05 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h3 fw-extrabold mb-1">Components in Action (Live Interactive Demo)</h2>
+            <p class="text-secondary small mb-0">Click the live Bootstrap components below during your presentation.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#presDemoModal">
+            <i class="bi bi-window-stack me-1"></i> Open Live Modal
+          </button>
+        </div>
+
+        <!-- Live Alert -->
+        <div class="alert alert-primary alert-dismissible fade show d-flex align-items-center gap-2 small mb-3" role="alert">
+          <i class="bi bi-info-circle-fill fs-5"></i>
+          <div><strong>Bootstrap Alert:</strong> This banner uses <code>.alert .alert-primary .alert-dismissible</code> and closes smoothly on click.</div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div class="row g-3">
+          <!-- Live Card + Progress + Badges -->
+          <div class="col-md-6">
+            <div class="card border shadow-sm h-100">
+              <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold small">Course Module Card</span>
+                <span class="badge rounded-pill text-bg-success">Active</span>
+              </div>
+              <div class="card-body">
+                <h3 class="h6 fw-bold">Front-End UI Engineering</h3>
+                <p class="small text-secondary mb-3">Built using <code>.card</code>, <code>.badge</code>, and <code>.progress-bar</code>.</p>
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                  <span>Completion</span>
+                  <span class="text-primary">80%</span>
+                </div>
+                <div class="progress mb-3" style="height: 10px;">
+                  <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 80%"></div>
+                </div>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" placeholder="Input Group Example" />
+                  <button class="btn btn-outline-primary" type="button">Join</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Accordion -->
+          <div class="col-md-6">
+            <div class="accordion shadow-sm" id="presAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#pAcc1">
+                    1. Accordion Component (.accordion)
+                  </button>
+                </h2>
+                <div id="pAcc1" class="accordion-collapse collapse show" data-bs-parent="#presAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Collapses and expands smoothly using Bootstrap’s Collapse JavaScript plugin with zero custom JS code.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#pAcc2">
+                    2. Semantic Buttons &amp; Badges
+                  </button>
+                </h2>
+                <div id="pAcc2" class="accordion-collapse collapse" data-bs-parent="#presAccordion">
+                  <div class="accordion-body small text-secondary">
+                    <button class="btn btn-sm btn-primary me-1">Primary</button>
+                    <button class="btn btn-sm btn-success me-1">Success</button>
+                    <button class="btn btn-sm btn-warning me-1">Warning</button>
+                    <button class="btn btn-sm btn-danger">Danger</button>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#pAcc3">
+                    3. Data Tables (.table-hover)
+                  </button>
+                </h2>
+                <div id="pAcc3" class="accordion-collapse collapse" data-bs-parent="#presAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Wrap tables in <code>.table-responsive</code> to guarantee clean horizontal scrolling on mobile devices.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “Here you can see live Bootstrap components working together—an interactive Alert, a Card with an animated Progress Bar, an Input Group, an Accordion, and a Modal popup.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 6: iii) INTEGRATION OF BOOTSTRAP IN HTML DOCUMENT -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="6">
+      <div class="slide-header-strip">
+        <span>QUESTION (iii) • INTEGRATION METHODS</span>
+        <span class="slide-num-pill">Slide 06 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="h3 fw-extrabold mb-2">iii) Integration of Bootstrap in an HTML Document</h2>
+        <p class="text-secondary mb-4">
+          Bootstrap is integrated into an HTML document just like an external CSS stylesheet—using a <code>&lt;link&gt;</code> tag in <code>&lt;head&gt;</code>—paired with a <code>&lt;script&gt;</code> tag before <code>&lt;/body&gt;</code> for interactive plugins.
+        </p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="pillar-box border-primary border-opacity-25">
+              <span class="badge text-bg-primary mb-2">Method A • CDN Integration (Fastest)</span>
+              <h3 class="h6 fw-bold">Content Delivery Network Link</h3>
+              <p class="small text-secondary mb-2">
+                Loads Bootstrap directly from a global CDN (e.g., jsDelivr). Ideal for VS Code static HTML files, rapid prototypes, and academic demos.
+              </p>
+              <ul class="small text-secondary mb-0 ps-3">
+                <li>Zero downloads or terminal installation needed.</li>
+                <li>Uses <code>integrity</code> (Subresource Integrity) for security.</li>
+                <li>Often already cached in the visitor’s browser.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="pillar-box">
+              <span class="badge text-bg-dark mb-2">Method B • Local / NPM Integration</span>
+              <h3 class="h6 fw-bold">Downloaded Files or Package Manager</h3>
+              <p class="small text-secondary mb-2">
+                Download <code>bootstrap.min.css</code> and <code>bootstrap.bundle.min.js</code> into project folders, or install via Node.js:
+              </p>
+              <code class="d-block p-2 rounded bg-dark text-info small mb-2">npm install bootstrap</code>
+              <p class="small text-secondary mb-0">
+                Works offline without internet access and enables Sass theme variable customization.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Document Anatomy -->
+        <div class="diagram-box">
+          <h3 class="h6 fw-bold mb-2"><i class="bi bi-diagram-3-fill text-primary me-1"></i> HTML5 + Bootstrap Integration Checklist</h3>
+          <div class="row g-2 small">
+            <div class="col-md-3">
+              <div class="p-2 bg-white rounded border h-100">
+                <strong class="text-primary d-block">1. HTML5 Doctype</strong>
+                <code>&lt;!doctype html&gt;</code> enables standards mode for Flexbox &amp; Grid.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="p-2 bg-white rounded border h-100">
+                <strong class="text-primary d-block">2. Viewport Meta</strong>
+                <code>width=device-width, initial-scale=1</code> ensures mobile scaling.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="p-2 bg-white rounded border h-100">
+                <strong class="text-primary d-block">3. CSS in &lt;head&gt;</strong>
+                Load <code>bootstrap.min.css</code> before any custom CSS overrides.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="p-2 bg-white rounded border h-100">
+                <strong class="text-primary d-block">4. JS Before &lt;/body&gt;</strong>
+                Load <code>bootstrap.bundle.min.js</code> (includes Popper.js).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “There are two ways to integrate Bootstrap: linking via CDN for instant setup, or downloading/installing locally via NPM for offline and customized production apps. In both cases, CSS goes in <code>&lt;head&gt;</code> and JS goes at the bottom of <code>&lt;body&gt;</code>.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 7: iii) COMPLETE VS CODE STARTER CODE -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="7">
+      <div class="slide-header-strip">
+        <span>QUESTION (iii) • HTML INTEGRATION SOURCE CODE</span>
+        <span class="slide-num-pill">Slide 07 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="h3 fw-extrabold mb-2">Complete Bootstrap HTML5 Boilerplate (VS Code Ready)</h2>
+        <p class="text-secondary small mb-3">
+          Copy this exact template into <code>index.html</code> in VS Code and open with Live Server to run Bootstrap immediately.
+        </p>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span><i class="bi bi-filetype-html text-info me-1"></i> index.html</span>
+            <button type="button" class="btn btn-sm btn-outline-info py-0 px-2 no-print" onclick="copyPre('codeStarter', this)">
+              <i class="bi bi-clipboard me-1"></i> Copy Code
+            </button>
+          </div>
+          <pre id="codeStarter"><code><span class="t-tag">&lt;!doctype html&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang</span>=<span class="t-str">"en"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset</span>=<span class="t-str">"utf-8"</span> <span class="t-tag">/&gt;</span>
+    <span class="t-com">&lt;!-- 1. Responsive Viewport Meta Tag --&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">name</span>=<span class="t-str">"viewport"</span> <span class="t-attr">content</span>=<span class="t-str">"width=device-width, initial-scale=1"</span> <span class="t-tag">/&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Bootstrap 5 Starter Page<span class="t-tag">&lt;/title&gt;</span>
+
+    <span class="t-com">&lt;!-- 2. External Bootstrap CSS Stylesheet --&gt;</span>
+    <span class="t-tag">&lt;link</span>
+      <span class="t-attr">href</span>=<span class="t-str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"</span>
+      <span class="t-attr">rel</span>=<span class="t-str">"stylesheet"</span>
+      <span class="t-attr">integrity</span>=<span class="t-str">"sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"</span>
+      <span class="t-attr">crossorigin</span>=<span class="t-str">"anonymous"</span>
+    <span class="t-tag">/&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body</span> <span class="t-attr">class</span>=<span class="t-str">"bg-light"</span><span class="t-tag">&gt;</span>
+
+    <span class="t-com">&lt;!-- 3. HTML Elements Presented Using Bootstrap Classes --&gt;</span>
+    <span class="t-tag">&lt;div</span> <span class="t-attr">class</span>=<span class="t-str">"container py-5"</span><span class="t-tag">&gt;</span>
+      <span class="t-tag">&lt;div</span> <span class="t-attr">class</span>=<span class="t-str">"card shadow-sm border-0 p-4"</span><span class="t-tag">&gt;</span>
+        <span class="t-tag">&lt;h1</span> <span class="t-attr">class</span>=<span class="t-str">"h3 fw-bold text-primary"</span><span class="t-tag">&gt;</span>Bootstrap Integrated Successfully!<span class="t-tag">&lt;/h1&gt;</span>
+        <span class="t-tag">&lt;p</span> <span class="t-attr">class</span>=<span class="t-str">"text-muted mb-3"</span><span class="t-tag">&gt;</span>Styled using external Bootstrap CSS rules.<span class="t-tag">&lt;/p&gt;</span>
+        <span class="t-tag">&lt;button</span> <span class="t-attr">class</span>=<span class="t-str">"btn btn-primary"</span><span class="t-tag">&gt;</span>Get Started<span class="t-tag">&lt;/button&gt;</span>
+      <span class="t-tag">&lt;/div&gt;</span>
+    <span class="t-tag">&lt;/div&gt;</span>
+
+    <span class="t-com">&lt;!-- 4. Bootstrap JS Bundle (Popper included) --&gt;</span>
+    <span class="t-tag">&lt;script</span>
+      <span class="t-attr">src</span>=<span class="t-str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"</span>
+      <span class="t-attr">integrity</span>=<span class="t-str">"sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"</span>
+      <span class="t-attr">crossorigin</span>=<span class="t-str">"anonymous"</span>
+    <span class="t-tag">&gt;&lt;/script&gt;</span>
+  <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span></code></pre>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “This minimal boilerplate demonstrates the complete integration pattern: HTML5 doctype, viewport meta tag, external Bootstrap CSS link in the head, styled HTML elements in the body, and the Bootstrap JS bundle at the end.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 8: iv) DYNAMIC GRID SYSTEM ARCHITECTURE -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="8">
+      <div class="slide-header-strip">
+        <span>QUESTION (iv) • BOOTSTRAP 12-COLUMN GRID SYSTEM</span>
+        <span class="slide-num-pill">Slide 08 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="h3 fw-extrabold mb-2">iv) Dynamic Grid Page Using Bootstrap — 12-Column Architecture</h2>
+        <p class="text-secondary mb-4">
+          Bootstrap’s grid system uses CSS Flexbox and a <strong>12-column layout</strong>. Every grid follows a strict three-level hierarchy: <code>.container</code> ➔ <code>.row</code> ➔ <code>.col-*</code>. When cards are added dynamically, columns whose sum exceeds 12 automatically wrap cleanly to the next row.
+        </p>
+
+        <!-- Breakpoint Table -->
+        <div class="table-responsive rounded-3 border mb-4">
+          <table class="table table-bordered align-middle text-center mb-0 small">
+            <thead class="table-primary">
+              <tr>
+                <th>Breakpoint</th>
+                <th>Class Prefix</th>
+                <th>Screen Width</th>
+                <th>Example: <code>col-12 col-sm-6 col-lg-4 col-xl-3</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold">Extra Small (Mobile)</td>
+                <td><code>.col-*</code></td>
+                <td>&lt; 576px</td>
+                <td><code>col-12</code> ➔ <strong>1 Card per Row</strong> (100% width)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Small / Medium (Tablet)</td>
+                <td><code>.col-sm-*</code> / <code>.col-md-*</code></td>
+                <td>&ge; 576px / &ge; 768px</td>
+                <td><code>col-sm-6</code> ➔ <strong>2 Cards per Row</strong> (50% each)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Large (Laptop)</td>
+                <td><code>.col-lg-*</code></td>
+                <td>&ge; 992px</td>
+                <td><code>col-lg-4</code> ➔ <strong>3 Cards per Row</strong> (33.3% each)</td>
+              </tr>
+              <tr>
+                <td class="fw-bold">Extra Large (Desktop)</td>
+                <td><code>.col-xl-*</code></td>
+                <td>&ge; 1200px</td>
+                <td><code>col-xl-3</code> ➔ <strong>4 Cards per Row</strong> (25% each)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Visual 12-Column Proportion Demo -->
+        <div class="diagram-box">
+          <div class="small fw-bold text-primary mb-2">Live 12-Column Proportion Visualization</div>
+          <div class="row g-2 text-center small fw-semibold mb-2">
+            <div class="col-12"><div class="p-2 rounded bg-primary text-white">.col-12 (12/12 Full Width)</div></div>
+          </div>
+          <div class="row g-2 text-center small fw-semibold mb-2">
+            <div class="col-6"><div class="p-2 rounded bg-indigo text-white" style="background:#4f46e5;">.col-6 (50%)</div></div>
+            <div class="col-6"><div class="p-2 rounded bg-indigo text-white" style="background:#4f46e5;">.col-6 (50%)</div></div>
+          </div>
+          <div class="row g-2 text-center small fw-semibold">
+            <div class="col-4"><div class="p-2 rounded bg-info text-dark">.col-4 (33.3%)</div></div>
+            <div class="col-4"><div class="p-2 rounded bg-info text-dark">.col-4 (33.3%)</div></div>
+            <div class="col-4"><div class="p-2 rounded bg-info text-dark">.col-4 (33.3%)</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “Every Bootstrap row has 12 virtual columns. By combining breakpoint prefixes like <code>col-12 col-md-6 col-xl-3</code>, one single HTML layout automatically rearranges from 4 columns on desktop down to 1 column on mobile.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 9: iv) LIVE DYNAMIC GRID SIMULATOR & CODE -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="9">
+      <div class="slide-header-strip">
+        <span>QUESTION (iv) • LIVE DYNAMIC GRID PAGE &amp; CODE</span>
+        <span class="slide-num-pill">Slide 09 / 10</span>
+      </div>
+      <div class="slide-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h4 fw-extrabold mb-1">Interactive Dynamic Grid Page Demonstration</h2>
+            <p class="small text-secondary mb-0">Switch simulated screen sizes or dynamically inject new grid cards live.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2 no-print">
+            <div class="btn-group btn-group-sm">
+              <button type="button" class="btn btn-outline-primary active" onclick="setSimSize('desktop', this)">Desktop (4-Col)</button>
+              <button type="button" class="btn btn-outline-primary" onclick="setSimSize('tablet', this)">Tablet (2-Col)</button>
+              <button type="button" class="btn btn-outline-primary" onclick="setSimSize('mobile', this)">Mobile (1-Col)</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="addSimCard()">
+              <i class="bi bi-plus-lg"></i> Add Dynamic Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Live Grid Stage -->
+        <div class="grid-stage mb-3">
+          <div id="simViewport" class="grid-viewport">
+            <div id="simGridRow" class="row g-3">
+              <div class="col-12 col-sm-6 col-xl-3 sim-col">
+                <div class="card h-100 border shadow-xs">
+                  <div class="card-body p-3">
+                    <span class="badge text-bg-primary mb-2">Design</span>
+                    <h4 class="h6 fw-bold mb-1">Grid Item #1</h4>
+                    <p class="small text-secondary mb-1">Reflows dynamically inside <code>.row</code>.</p>
+                    <code class="small">col-xl-3</code>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3 sim-col">
+                <div class="card h-100 border shadow-xs">
+                  <div class="card-body p-3">
+                    <span class="badge text-bg-success mb-2">Frontend</span>
+                    <h4 class="h6 fw-bold mb-1">Grid Item #2</h4>
+                    <p class="small text-secondary mb-1">Flexbox keeps equal card heights.</p>
+                    <code class="small">col-xl-3</code>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3 sim-col">
+                <div class="card h-100 border shadow-xs">
+                  <div class="card-body p-3">
+                    <span class="badge text-bg-warning mb-2">Responsive</span>
+                    <h4 class="h6 fw-bold mb-1">Grid Item #3</h4>
+                    <p class="small text-secondary mb-1">Consistent gutter spacing via <code>g-3</code>.</p>
+                    <code class="small">col-xl-3</code>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3 sim-col">
+                <div class="card h-100 border shadow-xs">
+                  <div class="card-body p-3">
+                    <span class="badge text-bg-info mb-2">Dynamic</span>
+                    <h4 class="h6 fw-bold mb-1">Grid Item #4</h4>
+                    <p class="small text-secondary mb-1">Wraps cleanly as new cards arrive.</p>
+                    <code class="small">col-xl-3</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Code Snippet for Dynamic Grid -->
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span><i class="bi bi-code-slash text-info me-1"></i> dynamic-grid.html — Core Dynamic Grid Markup + JS</span>
+            <button type="button" class="btn btn-sm btn-outline-info py-0 px-2 no-print" onclick="copyPre('codeDynGrid', this)">
+              <i class="bi bi-clipboard me-1"></i> Copy Code
+            </button>
+          </div>
+          <pre id="codeDynGrid"><code><span class="t-tag">&lt;div</span> <span class="t-attr">class</span>=<span class="t-str">"container py-4"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;div</span> <span class="t-attr">id</span>=<span class="t-str">"gridRow"</span> <span class="t-attr">class</span>=<span class="t-str">"row g-4"</span><span class="t-tag">&gt;&lt;/div&gt;</span>
+<span class="t-tag">&lt;/div&gt;</span>
+<span class="t-tag">&lt;script&gt;</span>
+  const items = ["Card 1", "Card 2", "Card 3", "Card 4"];
+  document.getElementById("gridRow").innerHTML = items.map(title =&gt; `
+    &lt;div class="col-12 col-sm-6 col-lg-4 col-xl-3"&gt;
+      &lt;div class="card h-100 shadow-sm p-3"&gt;&lt;h5&gt;${title}&lt;/h5&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  `).join("");
+<span class="t-tag">&lt;/script&gt;</span></code></pre>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “Watch how clicking ‘Tablet’ or ‘Mobile’—or clicking ‘Add Dynamic Card’—demonstrates Bootstrap’s dynamic grid in real time. JavaScript simply appends another <code>col-12 col-sm-6 col-xl-3</code> block and Bootstrap handles all alignment automatically.”</div>
+      </div>
+    </article>
+
+    <!-- ================================================================ -->
+    <!-- SLIDE 10: CONCLUSION & VIVA Q&A -->
+    <!-- ================================================================ -->
+    <article class="slide-card" data-slide="10">
+      <div class="slide-header-strip">
+        <span>SUMMARY &amp; VIVA DEFENSE</span>
+        <span class="slide-num-pill">Slide 10 / 10</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="h3 fw-extrabold mb-2">Key Takeaways &amp; Viva Q&amp;A</h2>
+        <p class="text-secondary mb-4">
+          Quick summary and ready answers for common evaluator questions after the presentation.
+        </p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="pillar-box">
+              <h3 class="h6 fw-bold text-primary">Q1. Why is Bootstrap compared to an external stylesheet?</h3>
+              <p class="small text-secondary mb-0">
+                Because <code>bootstrap.min.css</code> is linked inside <code>&lt;head&gt;</code> via <code>&lt;link rel="stylesheet"&gt;</code>. HTML tags apply Bootstrap’s predefined class names to inherit layout, colors, and typography without inline styles.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="pillar-box">
+              <h3 class="h6 fw-bold text-primary">Q2. Difference between <code>.container</code> and <code>.container-fluid</code>?</h3>
+              <p class="small text-secondary mb-0">
+                <code>.container</code> sets responsive centered max-widths at each breakpoint, whereas <code>.container-fluid</code> always spans <code>100%</code> of the viewport width.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="pillar-box">
+              <h3 class="h6 fw-bold text-primary">Q3. Why include <code>bootstrap.bundle.min.js</code>?</h3>
+              <p class="small text-secondary mb-0">
+                CSS styles visual elements, while the JS bundle (with Popper.js) powers interactive components like Modals, Dropdowns, Accordions, and dismissible Alerts.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="pillar-box">
+              <h3 class="h6 fw-bold text-primary">Q4. How does a dynamic grid adapt to newly added items?</h3>
+              <p class="small text-secondary mb-0">
+                Using Flexbox inside <code>.row</code>, any dynamically inserted <code>.col-*</code> items automatically wrap cleanly into rows of 4, 3, 2, or 1 depending on the viewport breakpoint.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-4 text-white text-center" style="background: linear-gradient(135deg, #0f172a, #4f46e5);">
+          <h3 class="h5 fw-bold mb-1">Thank You — Questions &amp; Discussion</h3>
+          <p class="small text-white-50 mb-0">Bootstrap Framework Presentation • Click <strong>Print / Save PDF</strong> at the top to export all 10 slides cleanly.</p>
+        </div>
+      </div>
+      <div class="speaker-note">
+        <i class="bi bi-mic-fill"></i>
+        <div><strong>Speaking Point:</strong> “In summary, Bootstrap acts as a unified external stylesheet and UI toolkit that delivers responsive grids, modular components, and rapid cross-browser web development. Thank you—I am happy to take any questions.”</div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- LIVE DEMO BOOTSTRAP MODAL -->
+  <div class="modal fade" id="presDemoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title h6 fw-bold"><i class="bi bi-window-stack me-2"></i>Bootstrap Modal Component</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">
+          <p class="mb-2">This popup dialog is rendered using Bootstrap’s <code>.modal</code> component and triggered with <code>data-bs-toggle="modal"</code>.</p>
+          <div class="alert alert-success mb-0 py-2">Zero custom JavaScript was written to open, focus-trap, or close this dialog!</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+  ></script>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 10;
+    let simCounter = 4;
+
+    function setDeckMode(mode) {
+      const btnAll = document.getElementById('btnAllSlides');
+      const btnFocus = document.getElementById('btnSlideShow');
+      const navControls = document.getElementById('slideNavControls');
+
+      if (mode === 'focus') {
+        document.body.classList.add('focus-mode');
+        btnFocus.className = 'btn btn-light fw-semibold';
+        btnAll.className = 'btn btn-outline-light fw-semibold';
+        navControls.classList.remove('d-none');
+        navControls.classList.add('d-flex');
+        showSlide(currentSlide);
+      } else {
+        document.body.classList.remove('focus-mode');
+        btnAll.className = 'btn btn-light fw-semibold';
+        btnFocus.className = 'btn btn-outline-light fw-semibold';
+        navControls.classList.add('d-none');
+        navControls.classList.remove('d-flex');
+      }
+    }
+
+    function showSlide(n) {
+      currentSlide = Math.max(1, Math.min(totalSlides, n));
+      document.querySelectorAll('.slide-card').forEach((card) => {
+        card.classList.toggle('active-slide', Number(card.dataset.slide) === currentSlide);
+      });
+      document.getElementById('slideIndicator').innerText = `${currentSlide} / ${totalSlides}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeSlide(delta) {
+      showSlide(currentSlide + delta);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('focus-mode')) return;
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function setSimSize(size, btn) {
+      const vp = document.getElementById('simViewport');
+      const cols = document.querySelectorAll('.sim-col');
+      btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (size === 'mobile') {
+        vp.style.maxWidth = '360px';
+        cols.forEach((c) => { c.className = 'col-12 sim-col'; });
+      } else if (size === 'tablet') {
+        vp.style.maxWidth = '680px';
+        cols.forEach((c) => { c.className = 'col-6 sim-col'; });
+      } else {
+        vp.style.maxWidth = '100%';
+        cols.forEach((c) => { c.className = 'col-12 col-sm-6 col-xl-3 sim-col'; });
+      }
+    }
+
+    function addSimCard() {
+      simCounter++;
+      const colors = ['primary', 'success', 'warning', 'info', 'danger'];
+      const labels = ['Layout', 'Grid', 'Utility', 'Flexbox', 'Component'];
+      const badge = colors[simCounter % colors.length];
+      const label = labels[simCounter % labels.length];
+
+      const col = document.createElement('div');
+      col.className = 'col-12 col-sm-6 col-xl-3 sim-col';
+      col.innerHTML = `
+        <div class="card h-100 border border-primary border-opacity-50 shadow-xs">
+          <div class="card-body p-3">
+            <span class="badge text-bg-${badge} mb-2">${label}</span>
+            <h4 class="h6 fw-bold mb-1">Grid Item #${simCounter}</h4>
+            <p class="small text-secondary mb-1">Added dynamically via JavaScript DOM.</p>
+            <code class="small">col-xl-3</code>
+          </div>
+        </div>
+      `;
+      document.getElementById('simGridRow').appendChild(col);
+    }
+
+    function copyPre(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check2"></i> Copied!';
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

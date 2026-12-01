@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCampus - Complete Process User Story & Sprint Lifecycle Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0051d5;
+      --primary-dark: #061343;
+      --accent: #6ffbbe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.6;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      padding: 48px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    .title-group h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .title-group p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-purple { background: #f3e8ff; color: #6b21a8; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+
+    .print-btn-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 81, 213, 0.2);
+    }
+
+    .btn-print:hover { background: #003ea8; }
+
+    h2.section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 36px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+
+    .flow-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .flow-step-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .flow-step-num {
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .flow-step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .flow-step-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .sprint-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      background: #ffffff;
+    }
+
+    .sprint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sprint-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .sprint-status {
+      font-size: 11px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+    }
+
+    .sprint-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .sprint-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    ul.clean-list {
+      list-style: none;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .code-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .table-custom {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .table-custom th {
+      background: #f8fafc;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .table-custom td {
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    @media print {
+      body { padding: 0; background: white; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .print-btn-bar { display: none; }
+      .sprint-block, .flow-card { break-inside: avoid; }
+      h2.section-title { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-btn-bar">
+    <button class="btn-print" onclick="window.print()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Print / Save as PDF
+    </button>
+  </div>
+
+  <div class="container">
+    <div class="header-bar">
+      <div class="title-group">
+        <h1>SmartCampus Facility Ops & Redressal</h1>
+        <p>Presentation Dossier: Complete Process User Story & Agile Sprint Lifecycle</p>
+      </div>
+      <div class="badge-group">
+        <span class="badge badge-blue">Agile Scrum</span>
+        <span class="badge badge-purple">7 Sprints Done</span>
+        <span class="badge badge-green">100% Tested</span>
+      </div>
+    </div>
+
+    <!-- 1. THE COMPLETE PROCESS USER STORY -->
+    <h2 class="section-title">1. The Master Process User Story (End-to-End Operational Lifecycle)</h2>
+    <div class="flow-card">
+      <p style="font-size: 14px; color: #1e293b; line-height: 1.6; margin-bottom: 14px;">
+        <strong>The Macro Process Story:</strong><br>
+        <em>"As a <strong>Campus Community</strong> (Students, Facilities Dispatchers, and Field Technicians), we want a unified, automated, and AI-grounded facility maintenance ecosystem so that physical infrastructure defects are reported in under 15 seconds, automatically triaged, resolved within strict SLA windows, and audited with zero paper bureaucracy."</em>
+      </p>
+
+      <div class="flow-steps">
+        <div class="flow-step-box">
+          <div class="flow-step-num">1</div>
+          <div class="flow-step-title">Incident Detection & Fast Filing</div>
+          <div class="flow-step-desc">Student encounters a fault (e.g. water leak in Block B). Student authenticates with Roll No, selects 1-tap category, attaches photo, and declares urgency.</div>
+        </div>
+        <div class="flow-step-box">
+          <div class="flow-step-num">2</div>
+          <div class="flow-step-title">Ticket Pass & SLA Ignition</div>
+          <div class="flow-step-desc">System instantly issues a digital pass with unique Ticket ID (e.g. TKT-8841). Target SLA timer starts (Emergency: 2h, High: 6h).</div>
+        </div>
+        <div class="flow-step-box">
+          <div class="flow-step-num">3</div>
+          <div class="flow-step-title">Admin Triage & Dispatch</div>
+          <div class="flow-step-desc">Operations Admin receives the ticket in real-time, reviews photo evidence, and assigns a specialized departmental technician (e.g. Ramesh K).</div>
+        </div>
+        <div class="flow-step-box">
+          <div class="flow-step-num">4</div>
+          <div class="flow-step-title">Resolution & Feedback</div>
+          <div class="flow-step-desc">Technician completes repairs; status transitions to Resolved. Student receives notification, checks milestone bar, and submits 5-star service rating.</div>
+        </div>
+      </div>
+
+      <div style="background: #f1f5f9; padding: 14px; border-radius: 8px; font-size: 13px; color: #334155; margin-top: 14px;">
+        <strong>Exception / Escalation Sub-Process:</strong> If a ticket exceeds its SLA deadline without resolution, the <em>Automated SLA Escalation Engine</em> flags the ticket as <span class="code-pill">SLA_BREACHED</span>, elevates it to <strong>"Escalated to HOD"</strong> status, triggers an emergency campus broadcast, and alerts the department head.
+      </div>
+    </div>
+
+    <!-- 2. SPRINT-BY-SPRINT COMPLETE EXPLANATION -->
+    <h2 class="section-title">2. Complete Explanation of All 7 Sprints</h2>
+
+    <!-- SPRINT 1 -->
+    <div class="sprint-block">
+      <div class="sprint-header">
+        <div class="sprint-tag">Sprint 1 (Week 1): Authentication, Credentials & RBAC Security</div>
+        <div class="sprint-status">Sprint Goal Achieved</div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+        <strong>Sprint Goal:</strong> Build a secure, dual-portal authentication gateway establishing strict role-based separation between Students (Roll No credentials) and Administrators (Staff ID credentials).
+      </p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>Delivered Capabilities</h4>
+          <ul class="clean-list">
+            <li>Dual-portal landing gateway (<span class="code-pill">PortalGate.tsx</span>).</li>
+            <li>Student Roll No authentication and profile registration.</li>
+            <li>Admin Staff ID authentication (<span class="code-pill">STF-FAC-08</span>).</li>
+            <li>Bidirectional RBAC route protection (<span class="code-pill">AccessDeniedGuard.tsx</span>).</li>
+            <li>1-click demo persona chips and universal sign-out.</li>
+          </ul>
+        </div>
+        <div class="sprint-col">
+          <h4>Engineering & Challenges</h4>
+          <ul class="clean-list">
+            <li><strong>Challenge:</strong> Preventing students from tampering with administrative dispatch routes.</li>
+            <li><strong>Solution:</strong> Enforced client-side auth context with persistent token storage and role validation guards that automatically redirect unauthorized sessions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 2 -->
+    <div class="sprint-block">
+      <div class="sprint-header">
+        <div class="sprint-tag">Sprint 2 (Week 2): Student Complaint Filing & Multimedia Intake</div>
+        <div class="sprint-status">Sprint Goal Achieved</div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+        <strong>Sprint Goal:</strong> Build an intuitive, zero-friction complaint intake flow that enables students to submit issues with photos and urgency ratings in under 15 seconds.
+      </p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>Delivered Capabilities</h4>
+          <ul class="clean-list">
+            <li>8-category visual icon selector (<span class="code-pill">ReportForm.tsx</span>).</li>
+            <li>Auto-tagging of hostel block and room numbers.</li>
+            <li>Photo evidence upload dropzone with thumbnail preview.</li>
+            <li>Voice-to-Text description dictation via Web Speech API.</li>
+            <li>Digital confirmation pass modal (<span class="code-pill">TicketGeneratedModal.tsx</span>).</li>
+          </ul>
+        </div>
+        <div class="sprint-col">
+          <h4>Engineering & Challenges</h4>
+          <ul class="clean-list">
+            <li><strong>Challenge:</strong> Slow manual typing on mobile keyboards during emergencies.</li>
+            <li><strong>Solution:</strong> Integrated browser speech recognition for hands-free dictation and quick-launch category cards straight from the dashboard.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 3 -->
+    <div class="sprint-block">
+      <div class="sprint-header">
+        <div class="sprint-tag">Sprint 3 (Week 3): Real-Time Ticket Tracking, Milestones & Feedback</div>
+        <div class="sprint-status">Sprint Goal Achieved</div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+        <strong>Sprint Goal:</strong> Deliver full lifecycle transparency to students through real-time progress bars, technician contact cards, and post-repair quality ratings.
+      </p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>Delivered Capabilities</h4>
+          <ul class="clean-list">
+            <li>My Issues directory with All, Active, and Resolved tabs.</li>
+            <li>4-stage milestone progress bar (25% &rarr; 50% &rarr; 75% &rarr; 100%).</li>
+            <li>Assigned technician profile card with direct phone extension.</li>
+            <li>Full-screen photo zoom lightbox.</li>
+            <li>Student self-cancellation and 5-star resolution feedback loop.</li>
+          </ul>
+        </div>
+        <div class="sprint-col">
+          <h4>Engineering & Challenges</h4>
+          <ul class="clean-list">
+            <li><strong>Challenge:</strong> Student anxiety and repeated inquiries due to lack of repair visibility.</li>
+            <li><strong>Solution:</strong> Engineered a visual timeline showing exactly when a ticket was acknowledged and dispatched, with instant notification bell counters.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 4 -->
+    <div class="sprint-block">
+      <div class="sprint-header">
+        <div class="sprint-tag">Sprint 4 (Week 4): Admin Work Orders, Technician Dispatch & CSV Reports</div>
+        <div class="sprint-status">Sprint Goal Achieved</div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+        <strong>Sprint Goal:</strong> Equip facility operations managers with a central command board to triage tickets, assign technicians, monitor velocity, and export management reports.
+      </p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>Delivered Capabilities</h4>
+          <ul class="clean-list">
+            <li>Master dispatch table with live search by ID, student, or defect.</li>
+            <li>Direct inline dropdown status transitions.</li>
+            <li>Departmental technician assignment matrix.</li>
+            <li>Campus Department Directory with active technician rosters.</li>
+            <li>RFC-compliant CSV work order export engine.</li>
+          </ul>
+        </div>
+        <div class="sprint-col">
+          <h4>Engineering & Challenges</h4>
+          <ul class="clean-list">
+            <li><strong>Challenge:</strong> Administrative delays caused by navigating separate edit screens for each ticket.</li>
+            <li><strong>Solution:</strong> Implemented direct inline dropdowns and batch dispatching right inside the master table.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 5 -->
+    <div class="sprint-block">
+      <div class="sprint-header">
+        <div class="sprint-tag">Sprint 5 (Week 5): Automated SLA Escalation Engine & Recurring Analytics</div>
+        <div class="sprint-status">Sprint Goal Achieved</div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+        <strong>Sprint Goal:</strong> Automate SLA breach monitoring, enforce Department Head accountability, and detect chronic infrastructure defect clusters.
+      </p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>Delivered Capabilities</h4>
+          <ul class="clean-list">
+            <li>4-tier SLA calculation engine (Emergency: 2h, High: 6h).</li>
+            <li>1-click <em>"Scan & Auto-Escalate Delayed"</em> trigger.</li>
+            <li>Dedicated "Delayed SLA" view with emergency badge counters.</li>
+            <li>Campus-wide high-priority alert broadcast banner.</li>
+            <li>AI recurring defect clustering (e.g. Block B main pipe fatigue).</li>
+          </ul>
+        </div>
+        <div class="sprint-col">
+          <h4>Engineering & Challenges</h4>
+          <ul class="clean-list">
+            <li><strong>Challenge:</strong> Unattended critical failures during weekend or peak hours.</li>
+            <li><strong>Solution:</strong> Engineered an automatic escalation engine that dynamically flags overdue tickets and surfaces HOD emergency lines.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 6 -->
+    <div class="sprint-block">
+      <div class="sprint-header">
+        <div class="sprint-tag">Sprint 6 (Week 6): Gemini AI Assistant, Voice I/O & Campus GIS Map</div>
+        <div class="sprint-status">Sprint Goal Achieved</div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+        <strong>Sprint Goal:</strong> Integrate generative AI for campus facility Q&A with voice speech synthesis and interactive facility mapping.
+      </p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>Delivered Capabilities</h4>
+          <ul class="clean-list">
+            <li>Floating 1-tap "Ask Gemini" button pinned across all viewports.</li>
+            <li>Multi-turn streaming chat grounded in campus policies (<span class="code-pill">CampusAIChatModal.tsx</span>).</li>
+            <li>Text-to-Speech (TTS) natural audio synthesis readout.</li>
+            <li>Voice dictation query input via browser speech recognition.</li>
+            <li>Interactive Campus Map with facility filters and direct report links.</li>
+          </ul>
+        </div>
+        <div class="sprint-col">
+          <h4>Engineering & Challenges</h4>
+          <ul class="clean-list">
+            <li><strong>Challenge:</strong> Redundant AI buttons ("AI Help" vs. "Ask Gemini") causing UI confusion.</li>
+            <li><strong>Solution:</strong> Consolidated all AI triggers into a single, high-contrast, universally accessible floating action button positioned perfectly above the navigation bar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRINT 7 -->
+    <div class="sprint-block">
+      <div class="sprint-header">
+        <div class="sprint-tag">Sprint 7 (Week 7): IoT Predictive Maintenance, Outage Heatmap & UI Modes</div>
+        <div class="sprint-status">Sprint Goal Achieved</div>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+        <strong>Sprint Goal:</strong> Shift facility ops from reactive to predictive maintenance using IoT telemetry, building heatmaps, and simulated mobile frame mode.
+      </p>
+      <div class="sprint-grid">
+        <div class="sprint-col">
+          <h4>Delivered Capabilities</h4>
+          <ul class="clean-list">
+            <li>Live sensor telemetry streams for water pumps, chillers, and elevators.</li>
+            <li>Asset health scores (0-100%) and MTBF replacement countdowns.</li>
+            <li>Interactive SVG campus building outage density heatmap.</li>
+            <li>Contrast-tested Dark and Light mode theme tokens.</li>
+            <li>Simulated smartphone frame mode with inside-frame floating controls.</li>
+          </ul>
+        </div>
+        <div class="sprint-col">
+          <h4>Engineering & Challenges</h4>
+          <ul class="clean-list">
+            <li><strong>Challenge:</strong> Presenting complex mobile interactions effectively on desktop projectors.</li>
+            <li><strong>Solution:</strong> Built an in-app simulated iPhone frame toggle with realistic bezels, rounded viewport clipping, and internal navigation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. AGILE METRICS & DEFINITION OF DONE -->
+    <h2 class="section-title">3. Agile Metrics & Definition of Done (DoD)</h2>
+    <div class="flow-card">
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th>Sprint</th>
+            <th>Primary Objective</th>
+            <th>Story Points</th>
+            <th>Status</th>
+            <th>Definition of Done (DoD) Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sprint 1</strong></td>
+            <td>Auth & RBAC Security Gate</td>
+            <td>27 pts</td>
+            <td><span style="color:#059669; font-weight:700;">Completed</span></td>
+            <td>Passed role segregation tests; student roll numbers blocked from admin console.</td>
+          </tr>
+          <tr>
+            <td><strong>Sprint 2</strong></td>
+            <td>Complaint Filing & Media Intake</td>
+            <td>29 pts</td>
+            <td><span style="color:#059669; font-weight:700;">Completed</span></td>
+            <td>Sub-15 second filing achieved; photo preview and voice dictation validated.</td>
+          </tr>
+          <tr>
+            <td><strong>Sprint 3</strong></td>
+            <td>Tracking, Milestones & Ratings</td>
+            <td>28 pts</td>
+            <td><span style="color:#059669; font-weight:700;">Completed</span></td>
+            <td>4-stage progress bar verified; 5-star feedback stored with ticket logs.</td>
+          </tr>
+          <tr>
+            <td><strong>Sprint 4</strong></td>
+            <td>Admin Dispatch & CSV Reports</td>
+            <td>31 pts</td>
+            <td><span style="color:#059669; font-weight:700;">Completed</span></td>
+            <td>Instant dropdown status transitions verified; RFC-compliant CSV export operational.</td>
+          </tr>
+          <tr>
+            <td><strong>Sprint 5</strong></td>
+            <td>SLA Escalations & Analytics</td>
+            <td>26 pts</td>
+            <td><span style="color:#059669; font-weight:700;">Completed</span></td>
+            <td>Breach timers trigger automatic HOD escalation and broadcast alert banner.</td>
+          </tr>
+          <tr>
+            <td><strong>Sprint 6</strong></td>
+            <td>Gemini AI Assistant & Maps</td>
+            <td>27 pts</td>
+            <td><span style="color:#059669; font-weight:700;">Completed</span></td>
+            <td>Consolidated floating FAB deployed; voice TTS readout and speech input functional.</td>
+          </tr>
+          <tr>
+            <td><strong>Sprint 7</strong></td>
+            <td>IoT Telemetry, Heatmap & UI</td>
+            <td>24 pts</td>
+            <td><span style="color:#059669; font-weight:700;">Completed</span></td>
+            <td>IoT gauges, building heatmap, and mobile frame simulation verified across viewports.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4. PRESENTATION SCRIPT -->
+    <h2 class="section-title">4. Recommended Presentation Talking Points</h2>
+    <div class="flow-card">
+      <ol style="padding-left: 20px; font-size: 13.5px; color: #334155; line-height: 1.8;">
+        <li><strong>Opening (Slide 1):</strong> <em>"Good morning evaluators. Today we present SmartCampus, an automated facility ops and student complaint redressal portal engineered using Agile Scrum across 7 structured sprints."</em></li>
+        <li><strong>The Process Story (Slide 2):</strong> <em>"Our end-to-end user story bridges the student and the technician. In less than 15 seconds, a student reports a defect with voice and photo evidence, receives an immediate ticket pass, and tracks the repair milestone-by-milestone, while the operations team manages SLAs through automated HOD escalations."</em></li>
+        <li><strong>Sprint Execution (Slide 3 & 4):</strong> <em>"We began with solid RBAC foundations in Sprint 1, built frictionless filing in Sprint 2, delivered full milestone transparency in Sprint 3, and engineered the dispatch engine in Sprint 4. Sprints 5, 6, and 7 elevated the app from basic ticket tracking into an intelligent platform with automated SLA escalations, Gemini AI assistant, and IoT predictive maintenance."</em></li>
+        <li><strong>Closing & Live Demo (Slide 5):</strong> <em>"Every user story across all 7 sprints meets its Definition of Done. Let us now walk you through the live application."</em></li>
+      </ol>
+    </div>
+
+    <div style="border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; text-align: center; font-size: 12px; color: var(--text-muted);">
+      SmartCampus Facility Ops & Redressal • Complete Process User Story & Sprint Explanation
+    </div>
+  </div>
+
+</body>
+</html>

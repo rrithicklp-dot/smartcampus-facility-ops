@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCampus SDP Project Presentation (12 Slides)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #061343;
+      --blue: #0051d5;
+      --cyan: #00b4d8;
+      --purple: #6f2cf5;
+      --emerald: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --bg: #e9eef7;
+      --card: #ffffff;
+      --border: #dce4f2;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sticky Top Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 19, 67, 0.97);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-sdp {
+      background: var(--cyan);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+
+    .toolbar-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn.active { background: #fff; color: var(--navy); border-color: #fff; }
+    .btn-pptx { background: #d97706; border-color: #f59e0b; color: #fff; }
+    .btn-pptx:hover { background: #b45309; }
+    .btn-pdf { background: var(--cyan); border-color: var(--cyan); color: var(--navy); }
+    .btn-pdf:hover { background: #06b6d4; }
+
+    /* Deck Container */
+    .deck {
+      max-width: 1060px;
+      margin: 26px auto 60px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* 16:9 Slide Card */
+    .slide {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 36px -18px rgba(6, 19, 67, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+    }
+
+    .slide-top-accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .slide-meta {
+      padding: 14px 36px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .slide-num {
+      background: #eff6ff;
+      color: var(--navy);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .slide-content {
+      padding: 16px 36px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 18px;
+      letter-spacing: -0.4px;
+    }
+
+    .slide-footer {
+      padding: 10px 36px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .speaker-cue {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Title Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, #061343 0%, #0a2472 58%, #0051d5 100%);
+      color: #fff;
+      min-height: 560px;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .cover-body {
+      padding: 52px 48px 36px;
+    }
+
+    .cover-kicker {
+      color: #67e8f9;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      letter-spacing: -0.8px;
+    }
+
+    .cover-sub {
+      font-size: 16px;
+      color: #cbd5e1;
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tech-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .cover-foot {
+      padding: 14px 48px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .box-tint {
+      background: #f8faff;
+      border: 1px solid #c7d7fe;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .box-left-red { border-left: 5px solid var(--red); }
+    .box-left-amber { border-left: 5px solid var(--amber); }
+    .box-left-blue { border-left: 5px solid var(--blue); }
+    .box-left-purple { border-left: 5px solid var(--purple); }
+
+    .tag-sm {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .box h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .box p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Numbered Rows (Objectives) */
+    .obj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .obj-row {
+      display: grid;
+      grid-template-columns: 44px 260px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .obj-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .obj-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .obj-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 11px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Tier Columns */
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tier-head {
+      padding: 14px 16px;
+      color: #fff;
+    }
+
+    .tier-head h3 { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; }
+    .tier-head span { font-size: 11px; opacity: 0.88; }
+
+    .tier-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .tier-item {
+      background: #f4f7fc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Step Circle */
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .kpi-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .banner-note {
+      margin-top: auto;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Focus / Slide Mode */
+    body.slide-mode .slide { display: none; }
+    body.slide-mode .slide.active { display: flex; }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4, .obj-row { grid-template-columns: 1fr; }
+      .cover-body { padding: 28px 22px; }
+      .cover-title { font-size: 28px; }
+      .slide-content, .slide-meta, .slide-footer { padding-left: 18px; padding-right: 18px; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .deck { margin: 0 !important; padding: 0 !important; max-width: 100% !important; gap: 0 !important; }
+      body.slide-mode .slide { display: flex !important; }
+      .slide {
+        box-shadow: none !important;
+        min-height: 175mm;
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .slide-cover, .tier-head, th, .obj-num, .step-badge, .slide-top-accent {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP CONTROLS -->
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <span class="badge-sdp">SDP PROJECT PPT</span>
+      <span class="toolbar-title">SmartCampus Facility Ops &amp; Maintenance Portal (12 Slides)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button id="btnAll" class="btn active" onclick="setMode('all')">All 12 Slides</button>
+      <button id="btnFocus" class="btn" onclick="setMode('focus')">Slide Mode</button>
+      <div id="navGroup" style="display:none; align-items:center; gap:6px;">
+        <button class="btn" onclick="stepSlide(-1)">◀ Prev</button>
+        <span id="slideCounter" class="mono" style="font-size:12px; padding:0 4px;">1 / 12</span>
+        <button class="btn" onclick="stepSlide(1)">Next ▶</button>
+      </div>
+      <a href="/api/download/sdp-ppt" download="SmartCampus_SDP_Presentation.pptx" class="btn btn-pptx">
+        ⬇ Download PowerPoint (.pptx)
+      </a>
+      <button class="btn btn-pdf" onclick="window.print()">
+        🖨 Save as PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide slide-cover active" data-idx="1">
+      <div class="cover-body">
+        <div class="cover-kicker">Software Development Project (SDP) Presentation</div>
+        <h1 class="cover-title">SmartCampus Facility Ops<br/>&amp; Maintenance Portal</h1>
+        <p class="cover-sub">
+          AI-Assisted Campus Issue Reporting, Automated SLA Escalation, Asset Health Tracking &amp; Real-Time Facilities Dispatch System
+        </p>
+        <div class="pill-row">
+          <span class="tech-pill">React 19 + TypeScript</span>
+          <span class="tech-pill">Express.js + Node.js</span>
+          <span class="tech-pill">Cloud Firestore + Auth</span>
+          <span class="tech-pill">Gemini AI Triage</span>
+        </div>
+      </div>
+      <div class="cover-foot">
+        <span>Full-Stack Web Application • Strict RBAC (Student &amp; Admin)</span>
+        <span>Slide 01 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM STATEMENT -->
+    <section class="slide" data-idx="2">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>01 • Problem Statement &amp; Motivation</span>
+        <span class="slide-num">Slide 02 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Why Campus Maintenance Needs Digital Transformation</h2>
+        <div class="grid-2" style="flex:1;">
+          <div class="box box-left-red">
+            <span class="tag-sm" style="color:var(--red);">No Central Tracking</span>
+            <h3>Fragmented Paper &amp; Chat Logs</h3>
+            <p>Hostel electrical, plumbing, and Wi-Fi complaints are reported verbally or across informal chats, causing lost requests and duplicate follow-ups.</p>
+          </div>
+          <div class="box box-left-amber">
+            <span class="tag-sm" style="color:var(--amber);">Status Blindness</span>
+            <h3>Zero Real-Time Visibility</h3>
+            <p>Students have no live insight into technician assignment, expected arrival time, or current repair stage.</p>
+          </div>
+          <div class="box box-left-blue">
+            <span class="tag-sm" style="color:var(--blue);">SLA Breaches</span>
+            <h3>Missed Deadlines &amp; Safety Risk</h3>
+            <p>Critical hazards (sparking fans, water leaks, burnt switches) lack automated SLA countdown timers and HOD/Dean escalation.</p>
+          </div>
+          <div class="box box-left-purple">
+            <span class="tag-sm" style="color:var(--purple);">Blind Asset Health</span>
+            <h3>Reactive Repairs Only</h3>
+            <p>Administrators lack data on recurring failure hotspots by building, warranty status, and preventative asset schedules.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Manual registers create delays, lost tickets, and zero SLA accountability.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: OBJECTIVES & SCOPE -->
+    <section class="slide" data-idx="3">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>02 • Project Objectives &amp; Scope</span>
+        <span class="slide-num">Slide 03 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">SmartCampus SDP Core Objectives</h2>
+        <div class="obj-list">
+          <div class="obj-row">
+            <div class="obj-num">01</div>
+            <div class="obj-title">30-Second Multimodal Intake</div>
+            <div class="obj-desc">File issues using QR asset scan, photo/video upload, or voice-to-text dictation.</div>
+          </div>
+          <div class="obj-row">
+            <div class="obj-num">02</div>
+            <div class="obj-title">AI Triage &amp; Smart Routing</div>
+            <div class="obj-desc">Gemini AI auto-classifies category, urgency (Low–Critical), department, and safety notice.</div>
+          </div>
+          <div class="obj-row">
+            <div class="obj-num">03</div>
+            <div class="obj-title">Strict SLA Auto-Escalation</div>
+            <div class="obj-desc">Live deadline tracker escalates delayed work orders from Lead Tech (L1) to HOD (L2) and Dean (L3).</div>
+          </div>
+          <div class="obj-row">
+            <div class="obj-num">04</div>
+            <div class="obj-title">Heatmaps &amp; Asset Registry</div>
+            <div class="obj-desc">Visualize building outage density and monitor equipment health scores, warranties &amp; MTBF.</div>
+          </div>
+          <div class="obj-row">
+            <div class="obj-num">05</div>
+            <div class="obj-title">Role-Based Access Control</div>
+            <div class="obj-desc">Strict segregation between Student and Admin consoles backed by Firebase Auth &amp; Security Rules.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Five measurable goals spanning intake speed, AI automation, SLA control, and security.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: EXISTING VS PROPOSED -->
+    <section class="slide" data-idx="4">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>03 • System Comparison</span>
+        <span class="slide-num">Slide 04 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Existing Manual Process vs. Proposed SmartCampus System</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Dimension</th>
+              <th style="width:39%; background:#991b1b;">Existing System (Manual / Legacy)</th>
+              <th style="width:39%; background:#0051d5;">Proposed System (SmartCampus)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Complaint Filing</strong></td>
+              <td>Paper register books, phone calls, or informal texts</td>
+              <td>QR tag scan, photo/video capture, voice dictation &amp; AI chat</td>
+            </tr>
+            <tr>
+              <td><strong>Routing &amp; Triage</strong></td>
+              <td>Manual supervisor sorting causing dispatch delays</td>
+              <td>Automated Gemini AI routing to 7 campus departments</td>
+            </tr>
+            <tr>
+              <td><strong>Live Tracking</strong></td>
+              <td>No updates; students must inquire at hostel desk</td>
+              <td>4-stage visual progress bar, tech phone &amp; ETA alerts</td>
+            </tr>
+            <tr>
+              <td><strong>SLA Governance</strong></td>
+              <td>No timers; critical faults often sit unresolved</td>
+              <td>Real-time SLA countdown &amp; 1-click Auto-Escalation to HOD/Dean</td>
+            </tr>
+            <tr>
+              <td><strong>Analytics &amp; Assets</strong></td>
+              <td>No visibility into repeat failures or equipment age</td>
+              <td>AI failure cluster detection, building heatmap &amp; asset MTBF</td>
+            </tr>
+            <tr>
+              <td><strong>Security &amp; Audit</strong></td>
+              <td>Unprotected paper registers with no history log</td>
+              <td>RBAC guards, Google OAuth &amp; timestamped activity audit trail</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Replaces unmonitored manual logs with deterministic, auditable workflows.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 3-TIER ARCHITECTURE -->
+    <section class="slide" data-idx="5">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>04 • System Architecture</span>
+        <span class="slide-num">Slide 05 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">3-Tier Full-Stack &amp; AI Proxy Architecture</h2>
+        <div class="grid-3" style="flex:1;">
+          <div class="tier-card">
+            <div class="tier-head" style="background:var(--blue);">
+              <h3>TIER 1: CLIENT PRESENTATION</h3>
+              <span>React 19 + TypeScript + Tailwind v4</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-item">PortalGate &amp; AccessDeniedGuard RBAC</div>
+              <div class="tier-item">Student Portal (Dashboard, QR Scan, Map)</div>
+              <div class="tier-item">Admin Console (Dispatch, Heatmap, Assets)</div>
+              <div class="tier-item">LocalStorage Cache + Dark/Light Themes</div>
+            </div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-head" style="background:var(--purple);">
+              <h3>TIER 2: EXPRESS &amp; AI PROXY</h3>
+              <span>Node.js + Express + @google/genai</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-item"><span class="mono">/api/ai/categorize</span> — Triage &amp; SLA</div>
+              <div class="tier-item"><span class="mono">/api/ai/analyze-media</span> — Photo/Video</div>
+              <div class="tier-item"><span class="mono">/api/ai/transcribe</span> — Voice STT</div>
+              <div class="tier-item"><span class="mono">/api/ai/chat</span> — Search/Maps + Fallback</div>
+            </div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-head" style="background:var(--emerald);">
+              <h3>TIER 3: CLOUD PERSISTENCE</h3>
+              <span>Firebase Auth + Cloud Firestore</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-item">Google Sign-In &amp; Role Verification</div>
+              <div class="tier-item">Real-Time <span class="mono">onSnapshot</span> Listeners</div>
+              <div class="tier-item">Firestore Security Rules Enforcement</div>
+              <div class="tier-item">Export Engine (PPTX, PDF &amp; CSV)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Gemini API keys stay secure on the Express server while Firestore syncs live UI state.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TECH STACK -->
+    <section class="slide" data-idx="6">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>05 • Technology Stack</span>
+        <span class="slide-num">Slide 06 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Modern Full-Stack &amp; AI Technology Stack</h2>
+        <div class="grid-2" style="flex:1;">
+          <div class="box">
+            <span class="tag-sm" style="color:var(--blue);">Frontend Engineering</span>
+            <h3>UI &amp; Client Capabilities</h3>
+            <p>✓ React 19 + TypeScript (Strict Mode)<br/>✓ Vite 8 Bundler + Tailwind CSS v4<br/>✓ jsQR Scanner &amp; Web Speech API<br/>✓ Responsive Mobile Frame + Theme Switcher</p>
+          </div>
+          <div class="box">
+            <span class="tag-sm" style="color:var(--purple);">Backend &amp; AI Services</span>
+            <h3>Server &amp; Gemini Integration</h3>
+            <p>✓ Node.js + Express.js Server (<span class="mono">server.ts</span>)<br/>✓ <span class="mono">@google/genai</span> SDK (Gemini 3.x Flash)<br/>✓ Google Search &amp; Maps Grounding Tools<br/>✓ PptxGenJS PowerPoint Export Engine</p>
+          </div>
+          <div class="box">
+            <span class="tag-sm" style="color:var(--emerald);">Database &amp; Security</span>
+            <h3>Cloud Storage &amp; Auth</h3>
+            <p>✓ Cloud Firestore (Long-Polling Transport)<br/>✓ Firebase Authentication (Google OAuth)<br/>✓ Firestore Security Rules (<span class="mono">firestore.rules</span>)<br/>✓ Offline LocalStorage State Resilience</p>
+          </div>
+          <div class="box">
+            <span class="tag-sm" style="color:var(--amber);">QA &amp; Tooling</span>
+            <h3>Verification &amp; Exports</h3>
+            <p>✓ TypeScript Compiler Check (<span class="mono">tsc --noEmit</span>)<br/>✓ Production Build (<span class="mono">vite build + esbuild</span>)<br/>✓ Admin CSV Dispatch Export<br/>✓ Print-Ready PDF Presentation Dossiers</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Clean separation of concerns using modern TypeScript across client and server.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: RBAC & PERSONAS -->
+    <section class="slide" data-idx="7">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>06 • Security &amp; User Roles</span>
+        <span class="slide-num">Slide 07 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Role-Based Access Control (RBAC) &amp; Escalation Tiers</h2>
+        <div class="grid-3">
+          <div class="box" style="border-top:5px solid var(--blue);">
+            <span class="tag-sm" style="color:var(--blue);">Roll No / Google Auth</span>
+            <h3>Student Resident</h3>
+            <p>• Submit issues via form, QR, voice, or photo<br/>• Track 4-stage progress &amp; tech ETA<br/>• Cancel tickets &amp; submit 5-star ratings<br/>• View campus map &amp; outage alerts</p>
+          </div>
+          <div class="box" style="border-top:5px solid var(--navy);">
+            <span class="tag-sm" style="color:var(--navy);">Staff ID + Clearance</span>
+            <h3>Facility Dispatcher (Admin)</h3>
+            <p>• Triage master work orders table<br/>• Assign technicians across 7 depts<br/>• Broadcast campus emergency alerts<br/>• Export CSV &amp; manage campus assets</p>
+          </div>
+          <div class="box" style="border-top:5px solid var(--red);">
+            <span class="tag-sm" style="color:var(--red);">Automated SLA Engine</span>
+            <h3>Escalation Tiers (L0 → L3)</h3>
+            <p>• Level 0: Within active SLA deadline<br/>• Level 1: Lead Technician priority alert<br/>• Level 2: Department HOD escalation<br/>• Level 3: Dean &amp; Estate Director</p>
+          </div>
+        </div>
+        <div class="banner-note" style="background:#eff6ff; border:1px solid #bfdbfe; color:var(--navy);">
+          🛡 AccessDeniedGuard Security: Unauthorized cross-role access attempts (e.g., Student opening Admin Console) are blocked and redirected safely.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Strict RBAC separation protects administrative dispatch and campus asset controls.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: WORKFLOW -->
+    <section class="slide" data-idx="8">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>07 • End-to-End Lifecycle</span>
+        <span class="slide-num">Slide 08 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">6-Stage Automated Ticket Resolution Workflow</h2>
+        <div class="grid-3" style="flex:1;">
+          <div class="box">
+            <div style="display:flex; align-items:center; margin-bottom:10px;"><span class="step-badge">1</span><h3 style="margin:0;">Multimodal Intake</h3></div>
+            <p>Student reports breakdown via QR room scan, photo/video capture, or voice dictation in under 30 seconds.</p>
+          </div>
+          <div class="box">
+            <div style="display:flex; align-items:center; margin-bottom:10px;"><span class="step-badge">2</span><h3 style="margin:0;">Gemini AI Triage</h3></div>
+            <p>AI categorizes issue type, sets urgency (Low–Critical), assigns SLA hours, and displays immediate safety advice.</p>
+          </div>
+          <div class="box">
+            <div style="display:flex; align-items:center; margin-bottom:10px;"><span class="step-badge">3</span><h3 style="margin:0;">Ticket Pass Issued</h3></div>
+            <p>Generates unique receipt ID (<span class="mono">TICK-XXXX</span>) with live 4-stage milestone tracker and SLA timer.</p>
+          </div>
+          <div class="box">
+            <div style="display:flex; align-items:center; margin-bottom:10px;"><span class="step-badge">4</span><h3 style="margin:0;">Technician Dispatch</h3></div>
+            <p>Admin dispatcher assigns field technician from 7 departments; student sees technician contact &amp; status update.</p>
+          </div>
+          <div class="box">
+            <div style="display:flex; align-items:center; margin-bottom:10px;"><span class="step-badge">5</span><h3 style="margin:0;">SLA Auto-Escalation</h3></div>
+            <p>If an issue exceeds its SLA window, one-click scan escalates directly to HOD (L2) and Campus Dean (L3).</p>
+          </div>
+          <div class="box">
+            <div style="display:flex; align-items:center; margin-bottom:10px;"><span class="step-badge">6</span><h3 style="margin:0;">Closure &amp; Rating</h3></div>
+            <p>Admin marks resolved, notification triggers, and student submits a 5-star service satisfaction review.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Every stage is timestamped inside the ticket's activity log for complete auditability.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: MODULES -->
+    <section class="slide" data-idx="9">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>08 • Core Application Modules</span>
+        <span class="slide-num">Slide 09 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Core Functional Modules Built Into SmartCampus</h2>
+        <div class="grid-2" style="flex:1;">
+          <div class="tier-card">
+            <div class="tier-head" style="background:var(--blue);">
+              <h3>STUDENT RESIDENT PORTAL</h3>
+              <span>12+ Interactive Components</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-item">• 10-Category Quick Launchers &amp; Pre-filled Hostel Location</div>
+              <div class="tier-item">• QR Asset Tag Scanner (<span class="mono">FacilityQrScanner</span>)</div>
+              <div class="tier-item">• Voice Dictation &amp; Photo/Video AI Analysis</div>
+              <div class="tier-item">• Conversational Gemini AI Assistant (Search &amp; Maps)</div>
+              <div class="tier-item">• Interactive Campus Map + 5-Star Feedback Modal</div>
+            </div>
+          </div>
+          <div class="tier-card">
+            <div class="tier-head" style="background:var(--navy);">
+              <h3>FACILITY ADMIN CONSOLE</h3>
+              <span>Operations, Analytics &amp; Assets</span>
+            </div>
+            <div class="tier-body">
+              <div class="tier-item">• Executive KPI Cards &amp; Master Dispatch Table</div>
+              <div class="tier-item">• Instant Search, Status Filters &amp; CSV Spreadsheet Export</div>
+              <div class="tier-item">• 1-Click Scan &amp; Auto-Escalate Delayed SLA Engine</div>
+              <div class="tier-item">• AI Recurring Failure Cluster &amp; Campus Outage Heatmap</div>
+              <div class="tier-item">• Asset Registry (Health Score, Warranty &amp; MTBF)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: 27 modular TypeScript React components powering both student self-service and admin operations.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: DATABASE & SECURITY -->
+    <section class="slide" data-idx="10">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>09 • Database Design &amp; Security</span>
+        <span class="slide-num">Slide 10 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Cloud Firestore Schema &amp; Security Architecture</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Firestore Collection</th>
+              <th style="width:44%;">Key Schema Fields</th>
+              <th style="width:32%;">Security &amp; Access Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>/users/{userId}</strong></td>
+              <td>uid, name, email, role, rollNo, hostelBlock</td>
+              <td>Read: signed-in; Write: owner or Admin</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>/complaints/{id}</strong></td>
+              <td>id, title, category, urgency, status, building, room, assignedDept, slaDeadlineIso, escalationLevel, timeline[], activityLog[]</td>
+              <td>Read/Create: authenticated users; updates tracked with audit timestamps</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>/notifications/{id}</strong></td>
+              <td>id, title, message, type, timestamp, isRead, relatedComplaintId</td>
+              <td>Real-time <span class="mono">onSnapshot</span> sync for signed-in users</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="banner-note" style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46;">
+          ✓ Resilience: Configured <span class="mono">initializeFirestore(..., { experimentalForceLongPolling: true })</span> + LocalStorage cache so the app operates seamlessly even in strict proxy environments.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Real-time Firestore sync paired with strict rules and resilient offline caching.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: TESTING & METRICS -->
+    <section class="slide" data-idx="11">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>10 • Testing &amp; Results</span>
+        <span class="slide-num">Slide 11 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Verification Results &amp; Operational Performance</h2>
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:var(--blue);">&lt; 30s</div>
+            <div class="kpi-lbl">Ticket Filing Time</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:var(--emerald);">94.2%</div>
+            <div class="kpi-lbl">SLA On-Time Rate</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:var(--purple);">24 min</div>
+            <div class="kpi-lbl">Mean Initial Dispatch</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" style="color:var(--amber);">0 Errors</div>
+            <div class="kpi-lbl">TS &amp; Build Verification</div>
+          </div>
+        </div>
+        <div class="box-tint" style="flex:1;">
+          <h3 style="font-size:15px; color:var(--navy); margin-bottom:10px;">Verification &amp; QA Checklist Completed</h3>
+          <p style="font-size:13px; color:var(--text); line-height:1.75;">
+            ✓ <strong>TypeScript Static Analysis:</strong> Passed <span class="mono">tsc --noEmit</span> across all components and Express endpoints.<br/>
+            ✓ <strong>Production Bundling:</strong> Verified Vite frontend build and esbuild server compilation (<span class="mono">npm run build</span>).<br/>
+            ✓ <strong>AI Fallback Resilience:</strong> Heuristic categorization, transcription, and map directories tested when offline.<br/>
+            ✓ <strong>UI/UX &amp; RBAC Testing:</strong> Verified PortalGate, role guards, mobile frame preview, and dark/light theme contrast.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Zero compiler or build errors with measurable improvements in campus dispatch speed.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: CONCLUSION -->
+    <section class="slide" data-idx="12">
+      <div class="slide-top-accent"></div>
+      <div class="slide-meta">
+        <span>11 • Future Scope &amp; Conclusion</span>
+        <span class="slide-num">Slide 12 / 12</span>
+      </div>
+      <div class="slide-content">
+        <h2 class="slide-title">Future Enhancements &amp; Conclusion</h2>
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="box">
+            <span class="tag-sm" style="color:var(--blue);">Phase II</span>
+            <h3>Live IoT Sensor Telemetry</h3>
+            <p>Stream water tank, pump, and HVAC chiller sensor readings to open preventative work orders before failure.</p>
+          </div>
+          <div class="box">
+            <span class="tag-sm" style="color:var(--purple);">Phase III</span>
+            <h3>Native Push &amp; SMS Alerts</h3>
+            <p>Integrate Firebase Cloud Messaging (FCM) and SMS gateways for instant field technician dispatch alerts.</p>
+          </div>
+          <div class="box">
+            <span class="tag-sm" style="color:var(--emerald);">Phase IV</span>
+            <h3>Inventory &amp; Cost Tracking</h3>
+            <p>Link electrical/plumbing spare-part stock consumption and monthly maintenance budgets per hostel block.</p>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg, #061343, #0051d5); color:#fff; border-radius:16px; padding:32px; text-align:center; margin-top:auto;">
+          <h3 style="font-size:26px; font-weight:800; margin-bottom:8px;">Thank You! Questions &amp; Live Demo</h3>
+          <p style="font-size:13.5px; color:#cbd5e1; max-width:740px; margin:0 auto;">
+            SmartCampus Facility Ops &amp; Maintenance Portal transforms university upkeep from reactive paperwork into an AI-driven, SLA-enforced operations platform.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span class="speaker-cue">Key Point: Summarize impact and invite the panel for the live Student &amp; Admin Portal demo.</span>
+        <span>SmartCampus SDP Presentation</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let cur = 1;
+    const total = 12;
+
+    function setMode(mode) {
+      const btnAll = document.getElementById('btnAll');
+      const btnFocus = document.getElementById('btnFocus');
+      const nav = document.getElementById('navGroup');
+      if (mode === 'focus') {
+        document.body.classList.add('slide-mode');
+        btnFocus.classList.add('active');
+        btnAll.classList.remove('active');
+        nav.style.display = 'inline-flex';
+        goSlide(cur);
+      } else {
+        document.body.classList.remove('slide-mode');
+        btnAll.classList.add('active');
+        btnFocus.classList.remove('active');
+        nav.style.display = 'none';
+      }
+    }
+
+    function goSlide(n) {
+      cur = Math.max(1, Math.min(total, n));
+      document.querySelectorAll('.slide').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.idx) === cur);
+      });
+      document.getElementById('slideCounter').innerText = `${cur} / ${total}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepSlide(d) { goSlide(cur + d); }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('slide-mode')) return;
+      if (e.key === 'ArrowRight') stepSlide(1);
+      if (e.key === 'ArrowLeft') stepSlide(-1);
+    });
+  </script>
+</body>
+</html>

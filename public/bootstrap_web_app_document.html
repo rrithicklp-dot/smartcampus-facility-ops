@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootstrap 5 Architecture & Dynamic Grid Dossier — SmartCampus Facility Ops</title>
+
+  <!-- Bootstrap 5.3.3 External CSS Stylesheet Integration -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <!-- Typography: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --sc-navy: #061343;
+      --sc-blue: #0051d5;
+      --sc-cyan: #00b4d8;
+      --sc-bg: #f4f7fc;
+      --sc-border: #dce4f2;
+      --sc-muted: #475569;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--sc-bg);
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, h5, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    code, pre, .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sticky Presentation Toolbar */
+    .doc-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      background: rgba(6, 19, 67, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* Paper Document Sheet */
+    .dossier-sheet {
+      max-width: 1080px;
+      margin: 2rem auto;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px -15px rgba(6, 19, 67, 0.1);
+      overflow: hidden;
+    }
+
+    /* Hero Cover Banner */
+    .hero-cover {
+      background: linear-gradient(135deg, #061343 0%, #0a2472 58%, #0051d5 100%);
+      color: #ffffff;
+      padding: 3rem 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cover::after {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 180, 216, 0.25) 0%, transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .question-quote-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #00b4d8;
+      border-radius: 0 12px 12px 0;
+      padding: 1.15rem 1.35rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--sc-border);
+      padding: 2.5rem 3rem;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0051d5, #00b4d8);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .feature-card {
+      border: 1px solid var(--sc-border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      background: #ffffff;
+      height: 100%;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(0, 81, 213, 0.16);
+    }
+
+    .code-shell {
+      background: #0b1224;
+      color: #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+
+    .code-shell-header {
+      background: #131d36;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .code-shell pre {
+      margin: 0;
+      padding: 1.15rem 1.25rem;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #e2e8f0;
+    }
+
+    .tok-tag { color: #7dd3fc; }
+    .tok-attr { color: #c4b5fd; }
+    .tok-str { color: #86efac; }
+    .tok-comm { color: #64748b; font-style: italic; }
+
+    /* Interactive Sandbox Box */
+    .sandbox-frame {
+      border: 2px dashed #bfd1f5;
+      border-radius: 16px;
+      background: #f8faff;
+      padding: 1.25rem;
+    }
+
+    .grid-demo-viewport {
+      margin: 0 auto;
+      transition: max-width 0.3s ease;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 6px 18px rgba(6, 19, 67, 0.06);
+    }
+
+    .bp-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #e8f0fe;
+      color: #0051d5;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero-cover, .section-divider {
+        padding: 1.75rem 1.25rem;
+      }
+      .dossier-sheet {
+        margin: 0;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 11.5px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .dossier-sheet {
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .hero-cover {
+        background: #061343 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .section-divider {
+        padding: 1.5rem 1.75rem !important;
+        page-break-inside: avoid;
+      }
+      .feature-card, .code-shell, .sandbox-frame {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ACTION BAR -->
+  <nav class="doc-toolbar py-2 px-3 px-md-4 no-print">
+    <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary rounded-pill px-2.5 py-1.5 text-uppercase fw-bold" style="letter-spacing: 0.6px;">
+          Bootstrap 5.3 Study &amp; App Dossier
+        </span>
+        <span class="fw-bold font-display d-none sm-inline d-md-inline">
+          SmartCampus Facility Ops &amp; Maintenance Portal
+        </span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <a
+          href="/smartcampus_bootstrap_grid.html"
+          target="_blank"
+          class="btn btn-sm btn-outline-light fw-semibold rounded-3 d-inline-flex align-items-center gap-1"
+        >
+          <i class="bi bi-grid-3x3-gap-fill"></i>
+          <span>Open Live Grid Page</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="btn btn-sm btn-info text-dark fw-bold rounded-3 d-inline-flex align-items-center gap-1 shadow-sm"
+        >
+          <i class="bi bi-printer-fill"></i>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MASTER DOSSIER CONTAINER -->
+  <main class="dossier-sheet">
+
+    <!-- COVER HEADER -->
+    <header class="hero-cover">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <span class="badge bg-info text-dark fw-bold px-3 py-2 rounded-pill">
+          <i class="bi bi-bootstrap-fill me-1"></i> WEB APPLICATION ENGINEERING DOSSIER
+        </span>
+        <span class="font-mono-code small text-info">
+          App: SmartCampus Facility Ops • Bootstrap v5.3.3
+        </span>
+      </div>
+
+      <h1 class="display-6 fw-extrabold mb-2">
+        Bootstrap Architecture, Components &amp; Dynamic Grid Implementation
+      </h1>
+      <p class="text-white-50 mb-4" style="max-width: 780px;">
+        A comprehensive, interactive technical document demonstrating how open-source Bootstrap stylesheets, modular UI components, HTML document integration, and responsive 12-column dynamic grids power the <strong>SmartCampus Facility Ops &amp; Maintenance Portal</strong>.
+      </p>
+
+      <!-- Verbatim Syllabus / Question Prompt -->
+      <div class="question-quote-box mb-4">
+        <div class="small text-info fw-bold text-uppercase mb-1" style="letter-spacing: 0.8px;">
+          Core Question Prompt &amp; Objectives Covered
+        </div>
+        <p class="mb-2 small text-white">
+          “<strong>1)</strong> Bootstrap is an open-source style sheet available for web application development. Like an external stylesheet, the Bootstrap CSS can be integrated with the HTML document. Based on the style information specified in Bootstrap, the HTML elements can be presented on the webpage.”
+        </p>
+        <div class="row g-2 small fw-semibold text-white">
+          <div class="col-md-6"><i class="bi bi-check-circle-fill text-info me-1"></i> i) Purpose of Bootstrap in web app development</div>
+          <div class="col-md-6"><i class="bi bi-check-circle-fill text-info me-1"></i> ii) Components of Bootstrap</div>
+          <div class="col-md-6"><i class="bi bi-check-circle-fill text-info me-1"></i> iii) Integration of Bootstrap in HTML document</div>
+          <div class="col-md-6"><i class="bi bi-check-circle-fill text-info me-1"></i> iv) Dynamic grid page using Bootstrap</div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation Pills -->
+      <div class="d-flex flex-wrap gap-2 no-print">
+        <a href="#sec-purpose" class="btn btn-sm btn-light fw-semibold rounded-pill px-3">i. Purpose</a>
+        <a href="#sec-components" class="btn btn-sm btn-outline-light fw-semibold rounded-pill px-3">ii. Components</a>
+        <a href="#sec-integration" class="btn btn-sm btn-outline-light fw-semibold rounded-pill px-3">iii. HTML Integration</a>
+        <a href="#sec-grid" class="btn btn-sm btn-outline-light fw-semibold rounded-pill px-3">iv. Dynamic Grid Page</a>
+        <a href="#sec-viva" class="btn btn-sm btn-outline-light fw-semibold rounded-pill px-3">Viva Q&amp;A</a>
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: PURPOSE OF BOOTSTRAP IN WEB APP DEVELOPMENT -->
+    <!-- ================================================================ -->
+    <section id="sec-purpose" class="section-divider">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="section-num">i</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.8px;">Part 1 • Conceptual Foundation</span>
+          <h2 class="h4 fw-extrabold mb-0">Purpose of Bootstrap in Web Application Development</h2>
+        </div>
+      </div>
+
+      <p class="text-secondary mb-4">
+        In modern full-stack web applications like <strong>SmartCampus Facility Ops</strong>—where students submit hostel breakdowns on mobile phones while facility administrators triage hundreds of SLA tickets on desktop monitors—writing thousands of lines of custom CSS media queries from scratch slows delivery and introduces layout bugs. <strong>Bootstrap</strong> solves this by acting as a standardized, open-source front-end toolkit and external CSS/JS architecture.
+      </p>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+              <i class="bi bi-phone-flip fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">1. Mobile-First Responsiveness</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              SmartCampus operates across hostel smartphones and campus control-room desktops. Bootstrap’s mobile-first breakpoints (<code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>) automatically adapt single-column complaint cards into multi-column admin dashboards.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+              <i class="bi bi-lightning-charge-fill fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">2. Rapid UI Prototyping</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              Pre-built utility classes (<code>p-3</code>, <code>d-flex</code>, <code>shadow-sm</code>, <code>rounded-3</code>) and tested components cut UI development time by over 60%, letting engineers focus on Firebase persistence, SLA escalation, and role-based workflows.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+              <i class="bi bi-browser-chrome fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">3. Cross-Browser Consistency</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              Bootstrap’s internal <strong>Reboot</strong> stylesheet normalizes default browser rendering differences across Chrome, Edge, Safari, and Firefox so buttons, form inputs, and tables appear identical to every student and staff member.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+              <i class="bi bi-grid-1x2-fill fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">4. 12-Column Flexbox Grid</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              Provides an exact mathematical 12-column layout grid (<code>.container</code> ➔ <code>.row</code> ➔ <code>.col-*</code>) for arranging KPI summary counters, sidebars, and dynamic ticket feeds without float hacks.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+              <i class="bi bi-palette2 fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">5. Consistent Design System</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              Standardized color tokens (<code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>) communicate ticket urgency and SLA status universally across Student and Admin portals.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+              <i class="bi bi-universal-access-circle fs-4"></i>
+              <h3 class="h6 fw-bold mb-0">6. Built-in Accessibility (ARIA)</h3>
+            </div>
+            <p class="small text-secondary mb-0">
+              Interactive modals, dropdowns, and alerts include keyboard focus trapping, contrast ratios, and <code>aria-*</code> attributes out of the box, ensuring inclusive access for all campus residents.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-responsive rounded-3 border">
+        <table class="table table-hover align-middle mb-0 small">
+          <thead class="table-light">
+            <tr>
+              <th>Development Dimension</th>
+              <th>Without Bootstrap (Raw Custom CSS)</th>
+              <th>With Bootstrap 5 in SmartCampus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold">Responsive Layouts</td>
+              <td>Manual <code>@media</code> queries for every screen width</td>
+              <td>Declarative classes: <code>col-12 col-md-6 col-lg-3</code></td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Interactive Modals &amp; Alerts</td>
+              <td>Custom JavaScript DOM show/hide + backdrop logic</td>
+              <td>Zero-JS declarative attributes: <code>data-bs-toggle="modal"</code></td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Design Consistency</td>
+              <td>High risk of mismatched paddings, fonts, and colors</td>
+              <td>Unified spacing scale (<code>0–5</code>) &amp; semantic theme tokens</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Maintenance &amp; Onboarding</td>
+              <td>Team must read custom CSS files to understand class names</td>
+              <td>Industry-standard class names understood immediately by any developer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: COMPONENTS OF BOOTSTRAP (MAPPED TO SMARTCAMPUS) -->
+    <!-- ================================================================ -->
+    <section id="sec-components" class="section-divider bg-light bg-opacity-50">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="section-num">ii</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.8px;">Part 2 • UI Building Blocks</span>
+          <h2 class="h4 fw-extrabold mb-0">Components of Bootstrap Used in SmartCampus</h2>
+        </div>
+      </div>
+
+      <p class="text-secondary mb-4">
+        Bootstrap provides reusable, modular UI components styled via semantic CSS classes and animated via Bootstrap’s JavaScript bundle. Below are the core Bootstrap components mapped directly to real features inside <strong>SmartCampus Facility Ops</strong>—and rendered <strong>live</strong> so you can interact with them right here.
+      </p>
+
+      <!-- Component Mapping Table -->
+      <div class="table-responsive rounded-3 border bg-white mb-4">
+        <table class="table table-bordered align-middle mb-0 small">
+          <thead class="table-primary">
+            <tr>
+              <th>Bootstrap Component</th>
+              <th>Primary CSS Classes</th>
+              <th>How It Is Used in SmartCampus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-menu-button-wide me-1 text-primary"></i> Navbar</td>
+              <td><code>.navbar</code>, <code>.navbar-expand-lg</code>, <code>.navbar-dark</code></td>
+              <td>Top institutional header with brand logo, role switcher, and notification bell.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-card-heading me-1 text-primary"></i> Cards</td>
+              <td><code>.card</code>, <code>.card-header</code>, <code>.card-body</code>, <code>.card-footer</code></td>
+              <td>Student Portal Gate cards, KPI metric boxes, and individual maintenance ticket cards.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-tag-fill me-1 text-primary"></i> Badges</td>
+              <td><code>.badge</code>, <code>.rounded-pill</code>, <code>.bg-warning</code>, <code>.bg-success</code></td>
+              <td>Ticket urgency tags (<em>Emergency</em>, <em>High</em>) and status pills (<em>Submitted</em>, <em>Resolved</em>).</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-bar-chart-steps me-1 text-primary"></i> Progress Bar</td>
+              <td><code>.progress</code>, <code>.progress-bar</code>, <code>.progress-bar-striped</code></td>
+              <td>Visual 4-stage lifecycle tracker (Reported ➔ Assigned ➔ In Progress ➔ Resolved).</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-window-stack me-1 text-primary"></i> Modal</td>
+              <td><code>.modal</code>, <code>.modal-dialog</code>, <code>.modal-content</code></td>
+              <td>“Report Facility Breakdown” popup form &amp; Digital Ticket Confirmation Pass.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-1 text-primary"></i> Alerts</td>
+              <td><code>.alert</code>, <code>.alert-danger</code>, <code>.alert-dismissible</code></td>
+              <td>Campus Emergency Outage Broadcast banner and SLA breach warnings.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-ui-checks me-1 text-primary"></i> Forms &amp; Inputs</td>
+              <td><code>.form-control</code>, <code>.form-select</code>, <code>.input-group</code></td>
+              <td>Student Roll No. login fields, Hostel/Room selectors, and issue description box.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-table me-1 text-primary"></i> Tables</td>
+              <td><code>.table</code>, <code>.table-hover</code>, <code>.table-responsive</code></td>
+              <td>Admin Work Orders Dispatch table with technician assignment dropdowns.</td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-list-nested me-1 text-primary"></i> Accordion &amp; Tabs</td>
+              <td><code>.accordion</code>, <code>.nav-tabs</code>, <code>.nav-pills</code></td>
+              <td>Switching between Student/Admin login tabs and collapsing department SLA rules.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- LIVE INTERACTIVE COMPONENT SHOWCASE -->
+      <div class="sandbox-frame">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div>
+            <span class="badge bg-primary mb-1">LIVE INTERACTIVE DEMO</span>
+            <h3 class="h6 fw-bold mb-0">Try Real Bootstrap 5 Components Configured for SmartCampus</h3>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm fw-semibold rounded-3"
+            data-bs-toggle="modal"
+            data-bs-target="#demoBootstrapModal"
+          >
+            <i class="bi bi-plus-circle me-1"></i> Launch Bootstrap Modal
+          </button>
+        </div>
+
+        <!-- Live Bootstrap Alert -->
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 small shadow-xs mb-3" role="alert">
+          <i class="bi bi-megaphone-fill fs-5"></i>
+          <div>
+            <strong>Bootstrap Alert Component:</strong> Scheduled Electrical Transformer Maintenance in <em>Kaveri Hostel Block B</em> today 2:00 PM – 3:00 PM.
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <!-- Live Nav-Tabs + Card + Progress + Accordion -->
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card border shadow-xs h-100">
+              <div class="card-header bg-white d-flex align-items-center justify-content-between">
+                <span class="font-mono-code fw-bold text-primary small">TICK-8021 • Electrical</span>
+                <span class="badge rounded-pill text-bg-warning">In Progress</span>
+              </div>
+              <div class="card-body">
+                <h4 class="h6 fw-bold mb-1">Ceiling Fan Regulator Sparking</h4>
+                <p class="small text-secondary mb-3">Kaveri Hostel, Block B • Room 304 • Reported by Ananya Sharma</p>
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                  <span>4-Stage SLA Progress</span>
+                  <span class="text-primary">75%</span>
+                </div>
+                <div class="progress mb-3" style="height: 10px;" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width: 75%"></div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge text-bg-light border">Assigned: Ramesh Kumar</span>
+                  <span class="badge text-bg-danger">SLA: 12h High</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <!-- Bootstrap Accordion -->
+            <div class="accordion shadow-xs" id="smartCampusAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#accOne">
+                    <i class="bi bi-shield-lock-fill text-primary me-2"></i> Role-Based Auth Component (Tabs + Forms)
+                  </button>
+                </h2>
+                <div id="accOne" class="accordion-collapse collapse show" data-bs-parent="#smartCampusAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Uses Bootstrap <code>.nav-pills</code> to toggle between Student Roll Number sign-in and Facility Admin Employee ID verification inside a single responsive <code>.card</code>.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#accTwo">
+                    <i class="bi bi-clock-history text-warning me-2"></i> SLA Escalation Badges &amp; Buttons
+                  </button>
+                </h2>
+                <div id="accTwo" class="accordion-collapse collapse" data-bs-parent="#smartCampusAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Semantic classes (<code>.text-bg-danger</code>, <code>.btn-warning</code>) immediately highlight overdue maintenance tickets for Department Heads (HODs).
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#accThree">
+                    <i class="bi bi-table text-success me-2"></i> Responsive Admin Dispatch Table
+                  </button>
+                </h2>
+                <div id="accThree" class="accordion-collapse collapse" data-bs-parent="#smartCampusAccordion">
+                  <div class="accordion-body small text-secondary">
+                    Wrapping any <code>.table</code> inside <code>.table-responsive</code> guarantees horizontal touch scrolling on smaller tablets without breaking the page layout.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: INTEGRATION OF BOOTSTRAP IN HTML DOCUMENT -->
+    <!-- ================================================================ -->
+    <section id="sec-integration" class="section-divider">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="section-num">iii</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.8px;">Part 3 • Step-by-Step Implementation</span>
+          <h2 class="h4 fw-extrabold mb-0">Integration of Bootstrap in an HTML Document</h2>
+        </div>
+      </div>
+
+      <p class="text-secondary mb-4">
+        Just like linking a custom external stylesheet (<code>&lt;link rel="stylesheet" href="style.css"&gt;</code>), Bootstrap CSS is integrated into the <code>&lt;head&gt;</code> of an HTML5 document, and Bootstrap’s JavaScript bundle (including Popper.js) is placed just before the closing <code>&lt;/body&gt;</code> tag. There are two standard integration methods:
+      </p>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <div class="feature-card border-primary border-opacity-25">
+            <span class="badge text-bg-primary mb-2">Method 1 • Most Popular</span>
+            <h3 class="h6 fw-bold">External CDN Stylesheet Link (Zero Setup)</h3>
+            <p class="small text-secondary mb-2">
+              Links directly to jsDelivr’s global Content Delivery Network. Ideal for VS Code static HTML projects, labs, and rapid prototypes because no downloads or build tools are required.
+            </p>
+            <ul class="small text-secondary mb-0 ps-3">
+              <li>Requires <code>&lt;meta name="viewport"&gt;</code> for mobile scaling.</li>
+              <li>Uses <code>integrity</code> (SRI hash) and <code>crossorigin="anonymous"</code> for security.</li>
+              <li>Browser caches the CSS automatically across sites.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="feature-card">
+            <span class="badge text-bg-dark mb-2">Method 2 • Production / Offline</span>
+            <h3 class="h6 fw-bold">Local File or NPM Package Integration</h3>
+            <p class="small text-secondary mb-2">
+              Download compiled <code>bootstrap.min.css</code> and <code>bootstrap.bundle.min.js</code> into a local <code>css/</code> and <code>js/</code> folder, or install via Node.js:
+            </p>
+            <div class="p-2 rounded bg-dark text-info font-mono-code small mb-2">
+              npm install bootstrap
+            </div>
+            <p class="small text-secondary mb-0">
+              Works offline on restricted campus intranets and allows Sass variable customization (e.g., overriding <code>$primary: #0051d5</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Annotated HTML Code Block -->
+      <div class="code-shell mb-3">
+        <div class="code-shell-header">
+          <span><i class="bi bi-filetype-html text-info me-1"></i> index.html — Complete Bootstrap 5 External Stylesheet Integration</span>
+          <button type="button" class="btn btn-sm btn-outline-info py-0 px-2 no-print" onclick="copyCode('codeIntegration', this)">
+            <i class="bi bi-clipboard me-1"></i> Copy Code
+          </button>
+        </div>
+        <pre id="codeIntegration"><code><span class="tok-tag">&lt;!doctype html&gt;</span>
+<span class="tok-tag">&lt;html</span> <span class="tok-attr">lang</span>=<span class="tok-str">"en"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;head&gt;</span>
+    <span class="tok-tag">&lt;meta</span> <span class="tok-attr">charset</span>=<span class="tok-str">"utf-8"</span> <span class="tok-tag">/&gt;</span>
+    <span class="tok-comm">&lt;!-- 1. Essential Responsive Viewport Meta Tag --&gt;</span>
+    <span class="tok-tag">&lt;meta</span> <span class="tok-attr">name</span>=<span class="tok-str">"viewport"</span> <span class="tok-attr">content</span>=<span class="tok-str">"width=device-width, initial-scale=1"</span> <span class="tok-tag">/&gt;</span>
+    <span class="tok-tag">&lt;title&gt;</span>SmartCampus Facility Portal<span class="tok-tag">&lt;/title&gt;</span>
+
+    <span class="tok-comm">&lt;!-- 2. Integrate Bootstrap CSS as an External Stylesheet --&gt;</span>
+    <span class="tok-tag">&lt;link</span>
+      <span class="tok-attr">href</span>=<span class="tok-str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"</span>
+      <span class="tok-attr">rel</span>=<span class="tok-str">"stylesheet"</span>
+      <span class="tok-attr">integrity</span>=<span class="tok-str">"sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"</span>
+      <span class="tok-attr">crossorigin</span>=<span class="tok-str">"anonymous"</span>
+    <span class="tok-tag">/&gt;</span>
+  <span class="tok-tag">&lt;/head&gt;</span>
+  <span class="tok-tag">&lt;body</span> <span class="tok-attr">class</span>=<span class="tok-str">"bg-light"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-comm">&lt;!-- 3. HTML Elements Styled Automatically via Bootstrap Classes --&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"container py-5"</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"card shadow-sm border-0 p-4"</span><span class="tok-tag">&gt;</span>
+        <span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span>=<span class="tok-str">"h4 fw-bold text-primary"</span><span class="tok-tag">&gt;</span>SmartCampus Portal<span class="tok-tag">&lt;/h1&gt;</span>
+        <span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span>=<span class="tok-str">"text-muted mb-3"</span><span class="tok-tag">&gt;</span>Bootstrap external CSS styles are active.<span class="tok-tag">&lt;/p&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span>=<span class="tok-str">"btn btn-primary"</span><span class="tok-tag">&gt;</span>Report Maintenance Issue<span class="tok-tag">&lt;/button&gt;</span>
+      <span class="tok-tag">&lt;/div&gt;</span>
+    <span class="tok-tag">&lt;/div&gt;</span>
+
+    <span class="tok-comm">&lt;!-- 4. Bootstrap Bundle JS (Required for Modals, Dropdowns, Collapse) --&gt;</span>
+    <span class="tok-tag">&lt;script</span>
+      <span class="tok-attr">src</span>=<span class="tok-str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"</span>
+      <span class="tok-attr">integrity</span>=<span class="tok-str">"sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"</span>
+      <span class="tok-attr">crossorigin</span>=<span class="tok-str">"anonymous"</span>
+    <span class="tok-tag">&gt;&lt;/script&gt;</span>
+  <span class="tok-tag">&lt;/body&gt;</span>
+<span class="tok-tag">&lt;/html&gt;</span></code></pre>
+      </div>
+
+      <!-- 4-Step Checklist -->
+      <div class="row g-2 small">
+        <div class="col-md-3">
+          <div class="p-3 rounded-3 bg-light border h-100">
+            <strong class="text-primary d-block mb-1">Step 1: HTML5 Doctype</strong>
+            <code>&lt;!doctype html&gt;</code> activates standards mode for Flexbox &amp; CSS Grid calculations.
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 rounded-3 bg-light border h-100">
+            <strong class="text-primary d-block mb-1">Step 2: Viewport Meta</strong>
+            Prevents mobile browsers from zooming out desktop layouts to tiny unreadable text.
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 rounded-3 bg-light border h-100">
+            <strong class="text-primary d-block mb-1">Step 3: CSS Link Order</strong>
+            Load <code>bootstrap.min.css</code> <em>before</em> custom overrides so your brand colors win the CSS cascade.
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 rounded-3 bg-light border h-100">
+            <strong class="text-primary d-block mb-1">Step 4: JS Bundle</strong>
+            Load <code>bootstrap.bundle.min.js</code> at the end of <code>&lt;body&gt;</code> so HTML renders first.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 4: DYNAMIC GRID PAGE USING BOOTSTRAP -->
+    <!-- ================================================================ -->
+    <section id="sec-grid" class="section-divider bg-light bg-opacity-50">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="section-num">iv</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.8px;">Part 4 • Practical Application</span>
+          <h2 class="h4 fw-extrabold mb-0">Dynamic Grid Page Using Bootstrap (SmartCampus Operations Board)</h2>
+        </div>
+      </div>
+
+      <p class="text-secondary mb-3">
+        Bootstrap’s grid system divides every <code>.row</code> into <strong>12 equal responsive columns</strong> powered by CSS Flexbox. By combining breakpoint prefixes with column spans (e.g., <code>col-12 col-md-6 col-xl-4</code>), a single HTML page dynamically reorganizes itself across mobile, tablet, and widescreen desktops—and supports adding new ticket cards dynamically at runtime.
+      </p>
+
+      <!-- Breakpoint Reference Strip -->
+      <div class="row g-2 mb-4 small text-center">
+        <div class="col-6 col-md-2"><div class="p-2 bg-white border rounded-3"><span class="bp-chip d-block mb-1">xs (&lt;576px)</span><code>col-12</code> (1/row)</div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-white border rounded-3"><span class="bp-chip d-block mb-1">sm (&ge;576px)</span><code>col-sm-6</code> (2/row)</div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-white border rounded-3"><span class="bp-chip d-block mb-1">md (&ge;768px)</span><code>col-md-6</code> (2/row)</div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-white border rounded-3"><span class="bp-chip d-block mb-1">lg (&ge;992px)</span><code>col-lg-4</code> (3/row)</div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-white border rounded-3"><span class="bp-chip d-block mb-1">xl (&ge;1200px)</span><code>col-xl-3</code> (4/row)</div></div>
+        <div class="col-6 col-md-2"><div class="p-2 bg-white border rounded-3"><span class="bp-chip d-block mb-1">xxl (&ge;1400px)</span><code>g-3 / g-4</code> Gutters</div></div>
+      </div>
+
+      <!-- INTERACTIVE DYNAMIC GRID PLAYGROUND -->
+      <div class="sandbox-frame mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 no-print">
+          <div>
+            <span class="badge bg-success mb-1">INTERACTIVE DYNAMIC GRID SIMULATOR</span>
+            <h3 class="h6 fw-bold mb-0">Test Responsive Grid Viewport &amp; Dynamic Ticket Injection</h3>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <div class="btn-group btn-group-sm" role="group" aria-label="Viewport preview">
+              <button type="button" class="btn btn-outline-primary active" onclick="setPreviewMode('desktop', this)">
+                <i class="bi bi-laptop"></i> Desktop (12-Col)
+              </button>
+              <button type="button" class="btn btn-outline-primary" onclick="setPreviewMode('tablet', this)">
+                <i class="bi bi-tablet"></i> Tablet (2-Col)
+              </button>
+              <button type="button" class="btn btn-outline-primary" onclick="setPreviewMode('mobile', this)">
+                <i class="bi bi-phone"></i> Mobile (1-Col)
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="addDynamicTicket()">
+              <i class="bi bi-plus-lg"></i> Add Dynamic Grid Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Grid Container -->
+        <div id="gridPreviewViewport" class="grid-demo-viewport">
+          <!-- Row 1: 4-Column KPI Metrics -->
+          <div class="row g-3 mb-3">
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 text-center">
+                <div class="small fw-bold text-primary text-uppercase">Active Tickets</div>
+                <div id="gridMetricTotal" class="fs-4 fw-extrabold text-dark">4</div>
+                <code class="small text-muted">col-6 col-md-3</code>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25 text-center">
+                <div class="small fw-bold text-warning-emphasis text-uppercase">Pending</div>
+                <div class="fs-4 fw-extrabold text-dark">1</div>
+                <code class="small text-muted">col-6 col-md-3</code>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-3 bg-info bg-opacity-10 border border-info border-opacity-25 text-center">
+                <div class="small fw-bold text-info-emphasis text-uppercase">In Progress</div>
+                <div class="fs-4 fw-extrabold text-dark">2</div>
+                <code class="small text-muted">col-6 col-md-3</code>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="p-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25 text-center">
+                <div class="small fw-bold text-success text-uppercase">SLA On-Time</div>
+                <div class="fs-4 fw-extrabold text-dark">94.2%</div>
+                <code class="small text-muted">col-6 col-md-3</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Dynamic 12-Column Ticket Grid -->
+          <div id="dynamicGridRow" class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4 dynamic-col">
+              <div class="card h-100 border shadow-xs">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="font-mono-code fw-bold text-primary small">TICK-8021</span>
+                    <span class="badge text-bg-danger">Emergency</span>
+                  </div>
+                  <h5 class="card-title h6 fw-bold">Electrical • Fan Sparking</h5>
+                  <p class="card-text small text-secondary mb-2">Kaveri Hostel, Block B-304 • Technician: Ramesh Kumar</p>
+                  <code class="small text-primary">col-12 col-md-6 col-lg-4</code>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 dynamic-col">
+              <div class="card h-100 border shadow-xs">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="font-mono-code fw-bold text-primary small">TICK-8019</span>
+                    <span class="badge text-bg-warning">Submitted</span>
+                  </div>
+                  <h5 class="card-title h6 fw-bold">Plumbing • Tap Leakage</h5>
+                  <p class="card-text small text-secondary mb-2">Kaveri Hostel, Block B-210 • Awaiting Dispatch</p>
+                  <code class="small text-primary">col-12 col-md-6 col-lg-4</code>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 dynamic-col">
+              <div class="card h-100 border shadow-xs">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="font-mono-code fw-bold text-primary small">TICK-7988</span>
+                    <span class="badge text-bg-success">Resolved</span>
+                  </div>
+                  <h5 class="card-title h6 fw-bold">Wi-Fi • Access Point Reset</h5>
+                  <p class="card-text small text-secondary mb-2">Krishna Hostel, Block A-112 • Suresh Pillai (IT)</p>
+                  <code class="small text-primary">col-12 col-md-6 col-lg-4</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete VS Code HTML Source for Dynamic Grid Page -->
+      <div class="code-shell">
+        <div class="code-shell-header">
+          <span><i class="bi bi-code-slash text-info me-1"></i> smartcampus_bootstrap_grid.html — Ready-to-Run Dynamic Grid Page for VS Code</span>
+          <div class="d-flex gap-2 no-print">
+            <a href="/smartcampus_bootstrap_grid.html" target="_blank" class="btn btn-sm btn-outline-light py-0 px-2">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Open Full Page
+            </a>
+            <button type="button" class="btn btn-sm btn-outline-info py-0 px-2" onclick="copyCode('codeGridPage', this)">
+              <i class="bi bi-clipboard me-1"></i> Copy Code
+            </button>
+          </div>
+        </div>
+        <pre id="codeGridPage"><code><span class="tok-tag">&lt;!doctype html&gt;</span>
+<span class="tok-tag">&lt;html</span> <span class="tok-attr">lang</span>=<span class="tok-str">"en"</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;head&gt;</span>
+  <span class="tok-tag">&lt;meta</span> <span class="tok-attr">charset</span>=<span class="tok-str">"UTF-8"</span> <span class="tok-tag">/&gt;</span>
+  <span class="tok-tag">&lt;meta</span> <span class="tok-attr">name</span>=<span class="tok-str">"viewport"</span> <span class="tok-attr">content</span>=<span class="tok-str">"width=device-width, initial-scale=1.0"</span> <span class="tok-tag">/&gt;</span>
+  <span class="tok-tag">&lt;title&gt;</span>SmartCampus — Bootstrap Dynamic Grid Page<span class="tok-tag">&lt;/title&gt;</span>
+  <span class="tok-tag">&lt;link</span> <span class="tok-attr">href</span>=<span class="tok-str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"</span> <span class="tok-attr">rel</span>=<span class="tok-str">"stylesheet"</span> <span class="tok-tag">/&gt;</span>
+<span class="tok-tag">&lt;/head&gt;</span>
+<span class="tok-tag">&lt;body</span> <span class="tok-attr">class</span>=<span class="tok-str">"bg-light"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-comm">&lt;!-- Navbar Component --&gt;</span>
+  <span class="tok-tag">&lt;nav</span> <span class="tok-attr">class</span>=<span class="tok-str">"navbar navbar-dark bg-primary shadow-sm mb-4"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"container"</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span>=<span class="tok-str">"navbar-brand fw-bold"</span><span class="tok-tag">&gt;</span>SmartCampus Facility Dispatch Grid<span class="tok-tag">&lt;/span&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span>=<span class="tok-str">"btn btn-light btn-sm fw-bold"</span> <span class="tok-attr">onclick</span>=<span class="tok-str">"addTicket()"</span><span class="tok-tag">&gt;</span>+ New Ticket<span class="tok-tag">&lt;/button&gt;</span>
+    <span class="tok-tag">&lt;/div&gt;</span>
+  <span class="tok-tag">&lt;/nav&gt;</span>
+
+  <span class="tok-comm">&lt;!-- Responsive 12-Column Container --&gt;</span>
+  <span class="tok-tag">&lt;main</span> <span class="tok-attr">class</span>=<span class="tok-str">"container pb-5"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-comm">&lt;!-- Row 1: 4 Equal KPI Columns on Desktop, 2 on Mobile --&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"row g-3 mb-4"</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"col-6 col-md-3"</span><span class="tok-tag">&gt;&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"card p-3 text-center shadow-sm"</span><span class="tok-tag">&gt;&lt;small&gt;</span>Total<span class="tok-tag">&lt;/small&gt;&lt;h3</span> <span class="tok-attr">class</span>=<span class="tok-str">"fw-bold mb-0"</span><span class="tok-tag">&gt;</span>24<span class="tok-tag">&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"col-6 col-md-3"</span><span class="tok-tag">&gt;&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"card p-3 text-center shadow-sm"</span><span class="tok-tag">&gt;&lt;small&gt;</span>Pending<span class="tok-tag">&lt;/small&gt;&lt;h3</span> <span class="tok-attr">class</span>=<span class="tok-str">"fw-bold text-warning mb-0"</span><span class="tok-tag">&gt;</span>5<span class="tok-tag">&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"col-6 col-md-3"</span><span class="tok-tag">&gt;&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"card p-3 text-center shadow-sm"</span><span class="tok-tag">&gt;&lt;small&gt;</span>Active<span class="tok-tag">&lt;/small&gt;&lt;h3</span> <span class="tok-attr">class</span>=<span class="tok-str">"fw-bold text-primary mb-0"</span><span class="tok-tag">&gt;</span>8<span class="tok-tag">&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;</span>
+      <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"col-6 col-md-3"</span><span class="tok-tag">&gt;&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"card p-3 text-center shadow-sm"</span><span class="tok-tag">&gt;&lt;small&gt;</span>Resolved<span class="tok-tag">&lt;/small&gt;&lt;h3</span> <span class="tok-attr">class</span>=<span class="tok-str">"fw-bold text-success mb-0"</span><span class="tok-tag">&gt;</span>11<span class="tok-tag">&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;</span>
+    <span class="tok-tag">&lt;/div&gt;</span>
+
+    <span class="tok-comm">&lt;!-- Row 2: Dynamic Grid Feed (1 col mobile, 2 tablet, 3 desktop) --&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">id</span>=<span class="tok-str">"ticketGrid"</span> <span class="tok-attr">class</span>=<span class="tok-str">"row g-4"</span><span class="tok-tag">&gt;&lt;/div&gt;</span>
+  <span class="tok-tag">&lt;/main&gt;</span>
+
+  <span class="tok-tag">&lt;script&gt;</span>
+    const tickets = [
+      { id: "TICK-8021", cat: "Electrical", room: "Block B-304", status: "In Progress", color: "primary" },
+      { id: "TICK-8019", cat: "Plumbing",   room: "Block B-210", status: "Submitted",   color: "warning" },
+      { id: "TICK-7988", cat: "Wi-Fi",      room: "Block A-112", status: "Resolved",    color: "success" }
+    ];
+    function renderGrid() {
+      document.getElementById("ticketGrid").innerHTML = tickets.map(t =&gt; `
+        &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+          &lt;div class="card h-100 shadow-sm border-0"&gt;
+            &lt;div class="card-body"&gt;
+              &lt;div class="d-flex justify-content-between mb-2"&gt;
+                &lt;strong class="text-primary"&gt;${t.id}&lt;/strong&gt;
+                &lt;span class="badge text-bg-${t.color}"&gt;${t.status}&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;h5 class="card-title fw-bold"&gt;${t.cat}&lt;/h5&gt;
+              &lt;p class="card-text text-muted small mb-0"&gt;Location: ${t.room}&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      `).join("");
+    }
+    function addTicket() {
+      tickets.unshift({ id: "TICK-" + Math.floor(8100 + Math.random() * 899), cat: "HVAC / AC", room: "Block C-105", status: "Submitted", color: "danger" });
+      renderGrid();
+    }
+    renderGrid();
+  <span class="tok-tag">&lt;/script&gt;</span>
+  <span class="tok-tag">&lt;script</span> <span class="tok-attr">src</span>=<span class="tok-str">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"</span><span class="tok-tag">&gt;&lt;/script&gt;</span>
+<span class="tok-tag">&lt;/body&gt;</span>
+<span class="tok-tag">&lt;/html&gt;</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 5: EXAM & VIVA QUICK-REFERENCE Q&A -->
+    <!-- ================================================================ -->
+    <section id="sec-viva" class="section-divider">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="section-num">v</span>
+        <div>
+          <span class="text-uppercase text-primary fw-bold small" style="letter-spacing: 0.8px;">Part 5 • Presentation &amp; Viva Readiness</span>
+          <h2 class="h4 fw-extrabold mb-0">High-Scoring Viva Answers Based on SmartCampus</h2>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="feature-card">
+            <h3 class="h6 fw-bold text-primary">Q1. Why is Bootstrap treated like an external stylesheet?</h3>
+            <p class="small text-secondary mb-0">
+              Because Bootstrap is distributed as a standalone <code>.css</code> file (<code>bootstrap.min.css</code>) attached to HTML via the <code>&lt;link rel="stylesheet"&gt;</code> tag inside <code>&lt;head&gt;</code>. Rather than styling every element inline, HTML tags simply apply Bootstrap’s predefined class names to inherit typography, colors, spacing, and grid rules.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="feature-card">
+            <h3 class="h6 fw-bold text-primary">Q2. What is the difference between <code>.container</code> and <code>.container-fluid</code>?</h3>
+            <p class="small text-secondary mb-0">
+              <code>.container</code> applies responsive fixed max-widths at each breakpoint (ideal for centered Student Login &amp; Report forms), whereas <code>.container-fluid</code> spans <code>100%</code> width across all viewports (ideal for full-screen Admin Work Order dispatch tables).
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="feature-card">
+            <h3 class="h6 fw-bold text-primary">Q3. Why must <code>bootstrap.bundle.min.js</code> be included alongside CSS?</h3>
+            <p class="small text-secondary mb-0">
+              While CSS handles visual appearance and the Flexbox grid, interactive components—such as SmartCampus’s Complaint Modal, dismissible Emergency Alerts, Tabs, and Accordions—require JavaScript and Popper.js (both bundled inside <code>bootstrap.bundle.min.js</code>) to handle click events and state transitions.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="feature-card">
+            <h3 class="h6 fw-bold text-primary">Q4. How does a dynamic grid page work in Bootstrap?</h3>
+            <p class="small text-secondary mb-0">
+              Each grid item inside a <code>.row</code> uses responsive column classes like <code>col-12 col-md-6 col-lg-4</code>. When JavaScript dynamically appends or filters tickets in the DOM, Flexbox automatically reflows cards into 1, 2, or 3 columns per row with consistent <code>g-3</code> / <code>g-4</code> gutters.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-light border-top px-4 py-3 text-center small text-secondary">
+      <strong>SmartCampus Facility Ops &amp; Maintenance Portal</strong> • Bootstrap 5.3 Web Engineering Dossier • Click <strong>Print / Save as PDF</strong> above for submission.
+    </footer>
+  </main>
+
+  <!-- LIVE DEMO BOOTSTRAP MODAL -->
+  <div class="modal fade" id="demoBootstrapModal" tabindex="-1" aria-labelledby="demoBootstrapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header bg-primary text-white rounded-top-4">
+          <h5 class="modal-title fw-bold h6" id="demoBootstrapModalLabel">
+            <i class="bi bi-tools me-2"></i>SmartCampus • Quick Complaint Modal (Bootstrap)
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form onsubmit="submitModalTicket(event)">
+          <div class="modal-body small">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Maintenance Category</label>
+              <select id="modalCat" class="form-select form-select-sm">
+                <option value="Electrical">Electrical</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Internet / Wi-Fi">Internet / Wi-Fi</option>
+                <option value="HVAC / AC">HVAC / AC</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Hostel Block &amp; Room</label>
+              <input id="modalRoom" type="text" class="form-control form-control-sm" value="Kaveri Hostel, Block B-304" required />
+            </div>
+            <div class="mb-0">
+              <label class="form-label fw-semibold">Issue Title</label>
+              <input id="modalTitle" type="text" class="form-control form-control-sm" placeholder="e.g., Corridor tube light flickering" required />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-sm btn-primary fw-semibold">Add to Dynamic Grid</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <script>
+    let ticketCounter = 8025;
+    let totalCards = 4;
+
+    function setPreviewMode(mode, btn) {
+      const viewport = document.getElementById('gridPreviewViewport');
+      const cols = document.querySelectorAll('.dynamic-col');
+      btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (mode === 'mobile') {
+        viewport.style.maxWidth = '380px';
+        cols.forEach((c) => { c.className = 'col-12 dynamic-col'; });
+      } else if (mode === 'tablet') {
+        viewport.style.maxWidth = '720px';
+        cols.forEach((c) => { c.className = 'col-6 dynamic-col'; });
+      } else {
+        viewport.style.maxWidth = '100%';
+        cols.forEach((c) => { c.className = 'col-12 col-md-6 col-lg-4 dynamic-col'; });
+      }
+    }
+
+    function addDynamicTicket(customCat, customTitle, customRoom) {
+      ticketCounter++;
+      totalCards++;
+      document.getElementById('gridMetricTotal').innerText = totalCards;
+
+      const samples = [
+        { cat: 'HVAC / AC', title: 'AC Compressor Tripping', room: 'Narmada Hostel, C-201', badge: 'text-bg-danger', status: 'Emergency' },
+        { cat: 'Carpentry', title: 'Study Desk Hinge Loose', room: 'Kaveri Hostel, B-108', badge: 'text-bg-warning', status: 'Submitted' },
+        { cat: 'Electrical', title: 'Corridor Switchboard Fault', room: 'Academic Block 2, Lab 4', badge: 'text-bg-primary', status: 'In Progress' }
+      ];
+      const pick = samples[ticketCounter % samples.length];
+      const cat = customCat || pick.cat;
+      const title = customTitle || pick.title;
+      const room = customRoom || pick.room;
+
+      const row = document.getElementById('dynamicGridRow');
+      const col = document.createElement('div');
+      col.className = 'col-12 col-md-6 col-lg-4 dynamic-col';
+      col.innerHTML = `
+        <div class="card h-100 border border-primary border-opacity-50 shadow-xs">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="font-mono-code fw-bold text-primary small">TICK-${ticketCounter}</span>
+              <span class="badge ${pick.badge}">${pick.status}</span>
+            </div>
+            <h5 class="card-title h6 fw-bold">${cat} • ${title}</h5>
+            <p class="card-text small text-secondary mb-2">${room} • Dynamically added</p>
+            <code class="small text-primary">col-12 col-md-6 col-lg-4</code>
+          </div>
+        </div>
+      `;
+      row.prepend(col);
+    }
+
+    function submitModalTicket(e) {
+      e.preventDefault();
+      const cat = document.getElementById('modalCat').value;
+      const room = document.getElementById('modalRoom').value;
+      const title = document.getElementById('modalTitle').value;
+      addDynamicTicket(cat, title, room);
+      const modalEl = document.getElementById('demoBootstrapModal');
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      modalInstance.hide();
+      e.target.reset();
+      document.getElementById('sec-grid').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyCode(preId, btn) {
+      const text = document.getElementById(preId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check2"></i> Copied!';
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

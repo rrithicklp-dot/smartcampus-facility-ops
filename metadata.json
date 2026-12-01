@@ -1,0 +1,12 @@
+{
+  "name": "Remix SmartCampus Facility Ops",
+  "description": "Campus facility issue reporting, live ticket tracking, and administrative dispatch portal for students and facilities management.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
