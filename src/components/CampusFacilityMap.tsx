@@ -21,6 +21,9 @@ import {
   Pin,
   InfoWindow,
   useAdvancedMarkerRef,
+  useMap,
+  useApiLoadingStatus,
+  APILoadingStatus,
 } from '@vis.gl/react-google-maps';
 import { GroundingMapPlace, Complaint } from '../types';
 import { CampusHeatmapView } from './CampusHeatmapView';
@@ -93,6 +96,39 @@ const CAMPUS_GEO_MARKERS: CampusMapMarkerSpec[] = [
 ];
 
 const DEFAULT_CAMPUS_CENTER = { lat: 12.9716, lng: 77.5946 };
+
+const MapCenterSync: React.FC<{ center: { lat: number; lng: number } }> = ({ center }) => {
+  const map = useMap();
+  useEffect(() => {
+    if (map) {
+      map.panTo(center);
+    }
+  }, [map, center.lat, center.lng]);
+  return null;
+};
+
+const MapStatusMonitor: React.FC = () => {
+  const status = useApiLoadingStatus();
+
+  useEffect(() => {
+    if (status === APILoadingStatus.AUTH_FAILURE) {
+      window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+    }
+  }, [status]);
+
+  if (status === APILoadingStatus.LOADING) {
+    return (
+      <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#f8faff]/80 backdrop-blur-[1px] pointer-events-none">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#e5eeff] shadow-xs text-xs font-inter text-[#061343]">
+          <Loader2 className="w-4 h-4 animate-spin text-[#0051d5]" />
+          <span>Loading Google Maps...</span>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+};
 
 interface BuildingMarkerProps {
   spec: CampusMapMarkerSpec;
@@ -237,20 +273,34 @@ export const CampusFacilityMap: React.FC<CampusFacilityMapProps> = ({
   const [mapsApiKey, setMapsApiKey] = useState<string>(
     () => (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) || ''
   );
+  const [isLoadingMapsKey, setIsLoadingMapsKey] = useState<boolean>(
+    () => !(import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)
+  );
   const [openMarkerId, setOpenMarkerId] = useState<string | null>('science_block');
 
   useEffect(() => {
     if (!mapsApiKey) {
+      let active = true;
       fetch('/api/config/maps-key')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
-          if (d?.apiKey) setMapsApiKey(d.apiKey);
+          if (active && d?.apiKey) setMapsApiKey(d.apiKey);
         })
         .catch(() => {
           // ignore
+        })
+        .finally(() => {
+          if (active) setIsLoadingMapsKey(false);
         });
+      return () => {
+        active = false;
+      };
+    } else {
+      setIsLoadingMapsKey(false);
     }
+  }, [mapsApiKey]);
 
+  useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -264,7 +314,7 @@ export const CampusFacilityMap: React.FC<CampusFacilityMapProps> = ({
         }
       );
     }
-  }, [mapsApiKey]);
+  }, []);
 
   const handleSearch = async (queryToRun: string) => {
     if (!queryToRun.trim() || isLoading) return;
@@ -283,12 +333,19 @@ export const CampusFacilityMap: React.FC<CampusFacilityMapProps> = ({
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || 'Maps grounding query failed');
+        if (res.status === 429 || errJson?.error?.status === 'RESOURCE_EXHAUSTED') {
+          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+        }
+        throw new Error(
+          typeof errJson.error === 'string'
+            ? errJson.error
+            : errJson?.error?.message || 'Maps grounding query failed'
+        );
       }
 
       const data = await res.json();
       setSummaryText(data.text || '');
-      setPlaces(data.places || []);
+      setPlaces(Array.isArray(data.places) ? data.places : []);
       if (data.modelUsed) setModelUsed(data.modelUsed);
     } catch (err: any) {
       setErrorMessage(err.message || 'Could not retrieve Google Maps facility data.');
@@ -431,8 +488,9 @@ export const CampusFacilityMap: React.FC<CampusFacilityMapProps> = ({
             </div>
 
             {mapsApiKey ? (
-              <div className="w-full h-[380px] sm:h-[420px]">
-                <APIProvider apiKey={mapsApiKey} libraries={['marker']}>
+              <div className="relative w-full h-[380px] sm:h-[420px]">
+                <APIProvider apiKey={mapsApiKey} libraries={['marker']} language="en">
+                  <MapStatusMonitor />
                   <GoogleMap
                     mapId="DEMO_MAP_ID"
                     defaultCenter={mapCenter}
@@ -441,6 +499,7 @@ export const CampusFacilityMap: React.FC<CampusFacilityMapProps> = ({
                     internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
                     className="w-full h-full"
                   >
+                    <MapCenterSync center={mapCenter} />
                     {CAMPUS_GEO_MARKERS.map((spec) => {
                       const buildingComplaints = complaints.filter((c) => {
                         const b = c.building.toLowerCase();
@@ -471,11 +530,18 @@ export const CampusFacilityMap: React.FC<CampusFacilityMapProps> = ({
                   </GoogleMap>
                 </APIProvider>
               </div>
+            ) : isLoadingMapsKey ? (
+              <div className="w-full h-[260px] flex flex-col items-center justify-center gap-2 bg-[#f8faff] text-slate-600 p-6 text-center">
+                <Loader2 className="w-7 h-7 animate-spin text-[#0051d5]" />
+                <span className="font-jakarta text-sm font-bold text-[#061343]">
+                  Initializing Google Maps Platform...
+                </span>
+              </div>
             ) : (
               <div className="w-full h-[260px] flex flex-col items-center justify-center gap-2 bg-[#f8faff] text-slate-600 p-6 text-center">
                 <MapPin className="w-7 h-7 text-[#0051d5]" />
                 <span className="font-jakarta text-sm font-bold text-[#061343]">
-                  Google Maps Platform API Key Loading or Not Configured
+                  Google Maps Platform API Key Not Configured
                 </span>
                 <p className="font-inter text-xs text-slate-500 max-w-md">
                   Configure VITE_GOOGLE_MAPS_API_KEY in environment secrets to enable interactive Google Maps tile & marker rendering.

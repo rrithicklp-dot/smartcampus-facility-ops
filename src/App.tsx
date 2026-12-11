@@ -406,26 +406,23 @@ export function App() {
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] flex flex-col font-sans antialiased selection:bg-[#0051d5] selection:text-white transition-colors duration-200">
       {/* Case A Demo Key Quota Exceeded Banner */}
       {mapsQuotaExceeded && (
-        <div className="sticky top-0 z-50 bg-amber-50 border-b border-amber-300 text-amber-950 px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-inter shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-amber-700 text-[18px] shrink-0">warning</span>
-            <span>
-              Google Maps Platform demo key quota reached. Switch to a custom API key in your project settings —{' '}
-              <a
-                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold underline text-amber-900 hover:text-amber-700"
-              >
-                Quota troubleshooting guide
-              </a>
-              .
-            </span>
-          </div>
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm sticky top-0 z-50 shadow-sm flex items-center justify-between gap-3">
+          <span className="flex-1 text-center">
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
           <button
             type="button"
             onClick={() => setMapsQuotaExceeded(false)}
-            className="text-amber-800 hover:text-amber-950 font-bold cursor-pointer shrink-0"
+            className="text-amber-800 hover:text-amber-950 font-semibold cursor-pointer shrink-0 text-xs"
           >
             Dismiss
           </button>
